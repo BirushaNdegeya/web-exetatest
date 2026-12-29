@@ -29,7 +29,7 @@ export function Downloads({
           rel="noopener noreferrer"
           variant="contained"
           sx={{
-            height: 61,
+            height: 56,
             px: 1.75,
             gap: 1.25,
             justifyContent: "flex-start",
@@ -60,7 +60,7 @@ export function Downloads({
           rel="noopener noreferrer"
           variant="outlined"
           sx={{
-            height: 61,
+            height: 56,
             px: 1.75,
             gap: 1.25,
             justifyContent: "flex-start",

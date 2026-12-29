@@ -30,7 +30,8 @@ export function LanguageToggle({ lang }: { lang: Language }) {
         aria-pressed={lang === "fr"}
         onClick={() => setLanguage("fr")}
         sx={{
-          minWidth: 0,
+          minWidth: 48,
+          minHeight: 48,
           px: 0.75,
           py: 0.5,
           fontSize: 12,
@@ -46,7 +47,8 @@ export function LanguageToggle({ lang }: { lang: Language }) {
         aria-pressed={lang === "en"}
         onClick={() => setLanguage("en")}
         sx={{
-          minWidth: 0,
+          minWidth: 48,
+          minHeight: 48,
           px: 0.75,
           py: 0.5,
           fontSize: 12,

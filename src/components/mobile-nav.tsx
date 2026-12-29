@@ -36,6 +36,20 @@ export function MobileNav({ lang }: { lang: Language }) {
         fullWidth
         maxWidth="xs"
         aria-labelledby="mobile-navigation-title"
+        slotProps={{
+          paper: {
+            sx: {
+              margin: 0,
+              borderRadius: "28px 28px 0 0",
+              position: "absolute",
+              bottom: 0,
+              left: 0,
+              right: 0,
+              maxWidth: "none",
+              width: "100%",
+            },
+          },
+        }}
       >
         <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", px: 2, pt: 2 }}>
           <Typography id="mobile-navigation-title" component="h2" sx={{ fontSize: 16, fontWeight: 800 }}>

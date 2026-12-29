@@ -143,9 +143,10 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
               component="h1"
               sx={{
                 mt: 3,
-                fontSize: { xs: 44, sm: 55, md: 66 },
-                fontWeight: 900,
-                letterSpacing: { xs: "-2px", md: "-2.8px" },
+                fontSize: { xs: 36, sm: 45, md: 57 },
+                fontWeight: 400,
+                lineHeight: { xs: "44px", sm: "52px", md: "64px" },
+                letterSpacing: { xs: "0px", sm: "0px", md: "-0.25px" },
               }}
             >
               {t.headline}
@@ -163,7 +164,7 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
                 </Box>
               </Box>
               <br />
-              <Box component="span" sx={{ fontSize: { xs: 28, md: 44 }, letterSpacing: "-1.8px", display: "inline-block", mt: 1 }}>
+              <Box component="span" sx={{ fontSize: { xs: 24, md: 28 }, lineHeight: { xs: "32px", md: "36px" }, letterSpacing: "0px", display: "inline-block", mt: 1 }}>
                 {t.headline3}
               </Box>
             </Typography>
@@ -241,7 +242,7 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
               ] as const;
               return (
                 <Grid key={title} size={{ xs: 12, sm: 6, md: 3 }}>
-                  <Card component="article" sx={{ height: "100%", p: 2.5, position: "relative" }}>
+                  <Card component="article" sx={{ height: "100%", p: 2, position: "relative" }}>
                     <Box
                       sx={{
                         width: 49,
@@ -289,7 +290,7 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
           <Grid container spacing={2} sx={{ mt: 3.5 }}>
             {t.complementaryExams.map(([format, title, description]) => (
               <Grid key={title} size={{ xs: 12, sm: 6, md: 3 }}>
-                <Card component="article" sx={{ height: "100%", p: 2.5 }}>
+                <Card component="article" sx={{ height: "100%", p: 2 }}>
                   <Typography
                     component="p"
                     sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.2 }}

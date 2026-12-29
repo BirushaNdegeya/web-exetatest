@@ -34,7 +34,7 @@ export function SiteHeader({
       }}
     >
       <Container>
-        <Toolbar disableGutters sx={{ minHeight: { xs: 74, md: 88 }, gap: 2, justifyContent: "space-between" }}>
+        <Toolbar disableGutters sx={{ minHeight: { xs: 64, md: 64 }, gap: 2, justifyContent: "space-between" }}>
           <NextMuiLink
             href={variant === "article" ? withSearch("/", { lang }) : "#home"}
             aria-label="Exetatest"

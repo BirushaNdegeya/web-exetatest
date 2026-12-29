@@ -50,6 +50,9 @@ export function ResourceFilters({
             onClick={() => setCategory(category.id)}
             startIcon={<Icon sx={{ fontSize: 15 }} />}
             sx={{
+              height: 32,
+              minHeight: 48,
+              borderRadius: 8,
               border: 1,
               borderColor: active ? "primary.main" : "divider",
               bgcolor: active ? "primary.main" : "transparent",

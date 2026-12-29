@@ -179,16 +179,19 @@ export function DataDeletionRequestForm() {
               value="all"
               control={<Radio />}
               label="Supprimer tout mon compte et toutes mes données"
+              sx={{ minHeight: 48 }}
             />
             <FormControlLabel
               value="selected"
               control={<Radio />}
               label="Supprimer uniquement certaines données"
+              sx={{ minHeight: 48 }}
             />
             <FormControlLabel
               value="anonymize"
               control={<Radio />}
               label="Anonymiser mon compte"
+              sx={{ minHeight: 48 }}
             />
           </RadioGroup>
           <Typography variant="body2" color="text.secondary">

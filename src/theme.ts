@@ -62,21 +62,38 @@ const theme = createTheme({
   typography: {
     fontFamily: "var(--font-roboto), Roboto, Helvetica, Arial, sans-serif",
     h1: {
-      fontWeight: 900,
-      letterSpacing: "-0.04em",
-      lineHeight: 1.09,
+      fontSize: 57,
+      lineHeight: "64px",
+      fontWeight: 400,
+      letterSpacing: "-0.25px",
     },
     h2: {
-      fontWeight: 800,
-      letterSpacing: "-0.03em",
-      lineHeight: 1.23,
+      fontSize: 28,
+      lineHeight: "36px",
+      fontWeight: 400,
+      letterSpacing: "0px",
     },
     h3: {
-      fontWeight: 800,
-      letterSpacing: "-0.02em",
+      fontSize: 24,
+      lineHeight: "32px",
+      fontWeight: 400,
+      letterSpacing: "0px",
+    },
+    body1: {
+      fontSize: 16,
+      lineHeight: "24px",
+      letterSpacing: "0.5px",
+    },
+    body2: {
+      fontSize: 14,
+      lineHeight: "20px",
+      letterSpacing: "0.25px",
     },
     button: {
-      fontWeight: 800,
+      fontSize: 14,
+      lineHeight: "20px",
+      fontWeight: 500,
+      letterSpacing: "0.1px",
       textTransform: "none",
     },
   },
@@ -105,7 +122,93 @@ const theme = createTheme({
       },
       styleOverrides: {
         root: {
-          borderRadius: 10,
+          minWidth: 48,
+          minHeight: 40,
+          borderRadius: 9999,
+          paddingLeft: 24,
+          paddingRight: 24,
+          fontSize: 14,
+          lineHeight: "20px",
+          fontWeight: 500,
+          letterSpacing: "0.1px",
+          "& .MuiButton-startIcon": {
+            marginLeft: 0,
+            marginRight: 8,
+            "& > *": { fontSize: 18 },
+          },
+          "& .MuiButton-endIcon": {
+            marginLeft: 8,
+            marginRight: 0,
+            "& > *": { fontSize: 18 },
+          },
+        },
+        outlined: {
+          borderWidth: 1,
+          "&:hover": { borderWidth: 1 },
+        },
+      },
+    },
+    MuiIconButton: {
+      styleOverrides: {
+        root: {
+          width: 48,
+          height: 48,
+          borderRadius: 9999,
+          "& .MuiSvgIcon-root": { fontSize: 24 },
+        },
+      },
+    },
+    MuiTextField: {
+      defaultProps: {
+        variant: "outlined",
+      },
+      styleOverrides: {
+        root: {
+          "& .MuiOutlinedInput-root": {
+            minHeight: 56,
+            borderRadius: 4,
+          },
+          "& .MuiOutlinedInput-input": {
+            fontSize: 16,
+            lineHeight: "24px",
+          },
+          "& .MuiFormHelperText-root": {
+            marginTop: 4,
+            marginLeft: 16,
+            marginRight: 16,
+            fontSize: 12,
+            lineHeight: "16px",
+          },
+        },
+      },
+    },
+    MuiChip: {
+      styleOverrides: {
+        root: {
+          height: 32,
+          borderRadius: 8,
+          fontSize: 14,
+          lineHeight: "20px",
+          fontWeight: 500,
+        },
+      },
+    },
+    MuiDialog: {
+      styleOverrides: {
+        paper: {
+          minWidth: 280,
+          maxWidth: 560,
+          borderRadius: 28,
+          padding: 24,
+          boxShadow: "var(--m3-elev-3)",
+        },
+      },
+    },
+    MuiMenu: {
+      styleOverrides: {
+        paper: {
+          borderRadius: 12,
+          boxShadow: "var(--m3-elev-2)",
         },
       },
     },
@@ -116,6 +219,8 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           border: "1px solid #E4E6DC",
+          borderRadius: 12,
+          padding: 16,
         },
       },
     },
