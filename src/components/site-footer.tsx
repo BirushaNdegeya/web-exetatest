@@ -62,7 +62,7 @@ export function SiteFooter({ lang }: { lang: Language }) {
               <MuiLink href="/terms-of-service" sx={{ fontSize: 13, color: "text.secondary" }}>
                 {t.terms}
               </MuiLink>
-              <MuiLink href="https://www.exetatest.live/delete-data-request" sx={{ fontSize: 13, color: "text.secondary" }}>
+              <MuiLink href="/delete-data-request" sx={{ fontSize: 13, color: "text.secondary" }}>
                 {t.delete}
               </MuiLink>
             </Stack>

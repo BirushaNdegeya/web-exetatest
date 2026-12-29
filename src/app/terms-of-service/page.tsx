@@ -169,7 +169,7 @@ export default function TermsOfServicePage() {
               <NextMuiLink href="/privacy-policy">
                 Lire la politique de confidentialité
               </NextMuiLink>
-              <NextMuiLink href="https://www.exetatest.live/delete-data-request">
+              <NextMuiLink href="/delete-data-request">
                 Demander la suppression de mes données
               </NextMuiLink>
             </Stack>
