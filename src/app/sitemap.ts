@@ -33,6 +33,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    {
+      url: `${SITE_URL}/privacy-policy`,
+      lastModified: "2026-12-27",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...articleEntries,
   ];
 }

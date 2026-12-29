@@ -56,7 +56,7 @@ export function SiteFooter({ lang }: { lang: Language }) {
               {t.legal}
             </Typography>
             <Stack spacing={1.25}>
-              <MuiLink href="https://www.exetatest.live/privacy-policy" sx={{ fontSize: 13, color: "text.secondary" }}>
+              <MuiLink href="/privacy-policy" sx={{ fontSize: 13, color: "text.secondary" }}>
                 {t.privacy}
               </MuiLink>
               <MuiLink href="https://www.exetatest.live/terms-of-service" sx={{ fontSize: 13, color: "text.secondary" }}>
