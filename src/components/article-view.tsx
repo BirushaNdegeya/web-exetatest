@@ -38,7 +38,7 @@ export function ArticleView({ article, lang }: { article: Article; lang: Languag
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: t.nav[0], item: SITE_URL },
-      { "@type": "ListItem", position: 2, name: t.nav[2], item: `${SITE_URL}/#resources` },
+      { "@type": "ListItem", position: 2, name: t.nav[3], item: `${SITE_URL}/#resources` },
       { "@type": "ListItem", position: 3, name: content.title, item: url },
     ],
   };

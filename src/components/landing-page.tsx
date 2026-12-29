@@ -33,6 +33,7 @@ import {
   playUrl,
   seoCopy,
   withSearch,
+  type Article,
   type Language,
 } from "@/lib/exetatest";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -58,10 +59,116 @@ function Flag() {
   );
 }
 
+function ArticleCard({
+  article,
+  lang,
+  read,
+  minutes,
+  columns = 4,
+}: {
+  article: Article;
+  lang: Language;
+  read: string;
+  minutes: string;
+  columns?: 3 | 4;
+}) {
+  const href = withSearch(`/resources/${article.slug}`, { lang });
+  const categoryLabel =
+    article.format?.[lang] ??
+    categories.find((item) => item.id === article.category)?.[lang];
+
+  return (
+    <Grid size={columns === 3 ? { xs: 12, sm: 6, md: 3 } : { xs: 12, md: 4 }}>
+      <Card
+        component="article"
+        sx={{ height: "100%", overflow: "hidden", display: "flex", flexDirection: "column" }}
+      >
+        <NextMuiLink
+          href={href}
+          aria-label={article[lang].title}
+          sx={{ position: "relative", display: "block", height: 180 }}
+        >
+          <Image
+            src={article.image}
+            alt={article[lang].title}
+            width={720}
+            height={720}
+            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 55%" }}
+          />
+          <Box
+            sx={{
+              position: "absolute",
+              right: 13,
+              bottom: 13,
+              width: 31,
+              height: 31,
+              borderRadius: "50%",
+              bgcolor: "background.paper",
+              display: "grid",
+              placeItems: "center",
+            }}
+          >
+            <NorthEastIcon sx={{ fontSize: 19 }} />
+          </Box>
+        </NextMuiLink>
+        <CardContent sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
+          <Stack direction="row" sx={{ justifyContent: "space-between", mb: 1.5 }}>
+            <Typography
+              sx={{
+                fontSize: 11,
+                fontWeight: 800,
+                color: "primary.main",
+                px: 1,
+                py: 0.5,
+                borderRadius: 1,
+                bgcolor: "secondary.main",
+              }}
+            >
+              {categoryLabel}
+            </Typography>
+            <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "text.secondary" }}>
+              <AccessTimeIcon sx={{ fontSize: 12 }} />
+              <Typography sx={{ fontSize: 11 }}>
+                {article.minutes} {minutes}
+              </Typography>
+            </Stack>
+          </Stack>
+          <Typography component="h3" sx={{ fontSize: 18 }}>
+            <NextMuiLink href={href} sx={{ color: "inherit" }}>
+              {article[lang].title}
+            </NextMuiLink>
+          </Typography>
+          <Typography
+            sx={{ fontSize: 13, lineHeight: 1.8, color: "text.secondary", mt: 1.25, mb: 2 }}
+          >
+            {article[lang].excerpt}
+          </Typography>
+          <NextMuiLink
+            href={href}
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 1,
+              color: "primary.main",
+              fontWeight: 800,
+              fontSize: 13,
+              mt: "auto",
+            }}
+          >
+            {read}
+            <ArrowForwardIcon sx={{ fontSize: 15 }} />
+          </NextMuiLink>
+        </CardContent>
+      </Card>
+    </Grid>
+  );
+}
+
 export function LandingPage({ lang, category }: { lang: Language; category: string }) {
   const t = copy[lang];
   const seo = seoCopy[lang];
-  const displayed = filterArticles(category).slice(0, category === "all" ? 3 : 4);
+  const displayed = filterArticles(category);
+  const complementaryExams = filterArticles("exams");
 
   const appJsonLd: WithContext<MobileApplication> = {
     "@context": "https://schema.org",
@@ -288,23 +395,15 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
             </Typography>
           </Box>
           <Grid container spacing={2} sx={{ mt: 3.5 }}>
-            {t.complementaryExams.map(([format, title, description]) => (
-              <Grid key={title} size={{ xs: 12, sm: 6, md: 3 }}>
-                <Card component="article" sx={{ height: "100%", p: 2 }}>
-                  <Typography
-                    component="p"
-                    sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.2 }}
-                  >
-                    {format}
-                  </Typography>
-                  <Typography component="h3" sx={{ fontSize: 16, mt: 1.5, mb: 1.25 }}>
-                    {title}
-                  </Typography>
-                  <Typography sx={{ fontSize: 13, lineHeight: 1.85, color: "text.secondary" }}>
-                    {description}
-                  </Typography>
-                </Card>
-              </Grid>
+            {complementaryExams.map((article) => (
+              <ArticleCard
+                key={article.slug}
+                article={article}
+                lang={lang}
+                read={t.read}
+                minutes={t.minutes}
+                columns={3}
+              />
             ))}
           </Grid>
         </Container>
@@ -328,67 +427,15 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
               <ResourceFilters lang={lang} activeCategory={category} />
             </Suspense>
             <Grid container spacing={2.5}>
-              {displayed.map((article) => {
-                const href = withSearch(`/resources/${article.slug}`, { lang });
-                return (
-                  <Grid key={article.slug} size={{ xs: 12, md: 4 }}>
-                    <Card component="article" sx={{ height: "100%", overflow: "hidden", display: "flex", flexDirection: "column" }}>
-                      <NextMuiLink href={href} aria-label={article[lang].title} sx={{ position: "relative", display: "block", height: 180 }}>
-                        <Image
-                          src={article.image}
-                          alt={article[lang].title}
-                          width={720}
-                          height={720}
-                          style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 55%" }}
-                        />
-                        <Box
-                          sx={{
-                            position: "absolute",
-                            right: 13,
-                            bottom: 13,
-                            width: 31,
-                            height: 31,
-                            borderRadius: "50%",
-                            bgcolor: "background.paper",
-                            display: "grid",
-                            placeItems: "center",
-                          }}
-                        >
-                          <NorthEastIcon sx={{ fontSize: 19 }} />
-                        </Box>
-                      </NextMuiLink>
-                      <CardContent sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 1.5 }}>
-                          <Typography sx={{ fontSize: 11, fontWeight: 800, color: "primary.main", px: 1, py: 0.5, borderRadius: 1, bgcolor: "secondary.main" }}>
-                            {categories.find((item) => item.id === article.category)?.[lang]}
-                          </Typography>
-                          <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "text.secondary" }}>
-                            <AccessTimeIcon sx={{ fontSize: 12 }} />
-                            <Typography sx={{ fontSize: 11 }}>
-                              {article.minutes} {t.minutes}
-                            </Typography>
-                          </Stack>
-                        </Stack>
-                        <Typography component="h3" sx={{ fontSize: 18 }}>
-                          <NextMuiLink href={href} sx={{ color: "inherit" }}>
-                            {article[lang].title}
-                          </NextMuiLink>
-                        </Typography>
-                        <Typography sx={{ fontSize: 13, lineHeight: 1.8, color: "text.secondary", mt: 1.25, mb: 2 }}>
-                          {article[lang].excerpt}
-                        </Typography>
-                        <NextMuiLink
-                          href={href}
-                          sx={{ display: "inline-flex", alignItems: "center", gap: 1, color: "primary.main", fontWeight: 800, fontSize: 13, mt: "auto" }}
-                        >
-                          {t.read}
-                          <ArrowForwardIcon sx={{ fontSize: 15 }} />
-                        </NextMuiLink>
-                      </CardContent>
-                    </Card>
-                  </Grid>
-                );
-              })}
+              {displayed.map((article) => (
+                <ArticleCard
+                  key={article.slug}
+                  article={article}
+                  lang={lang}
+                  read={t.read}
+                  minutes={t.minutes}
+                />
+              ))}
             </Grid>
           </Container>
         </Box>

@@ -5,12 +5,13 @@ import ScienceIcon from "@mui/icons-material/Science";
 import SchoolIcon from "@mui/icons-material/School";
 import PublicIcon from "@mui/icons-material/Public";
 import TranslateIcon from "@mui/icons-material/Translate";
+import AssignmentIcon from "@mui/icons-material/Assignment";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { categories, copy, type Language } from "@/lib/exetatest";
 
-const icons = [GridViewIcon, ScienceIcon, SchoolIcon, PublicIcon, TranslateIcon];
+const icons = [GridViewIcon, ScienceIcon, SchoolIcon, PublicIcon, TranslateIcon, AssignmentIcon];
 
 export function ResourceFilters({
   lang,

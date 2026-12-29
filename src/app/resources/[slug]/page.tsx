@@ -37,6 +37,7 @@ export async function generateMetadata({
     path: `/resources/${article.slug}`,
     lang,
     type: "article",
+    keywords: [content.title, ...(article.keywords?.[lang] ?? [])].join(", "),
     image: article.image,
     imageAlt: content.title,
   });

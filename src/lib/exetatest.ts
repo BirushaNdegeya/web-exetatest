@@ -10,6 +10,7 @@ export const categories = [
   { id: "options", fr: "Cours d’options", en: "Option subjects" },
   { id: "culture", fr: "Culture générale", en: "General knowledge" },
   { id: "languages", fr: "Langues", en: "Languages" },
+  { id: "exams", fr: "Épreuves complémentaires", en: "Additional exams" },
 ] as const;
 
 export type ArticleCategory = Exclude<(typeof categories)[number]["id"], "all">;
@@ -23,8 +24,10 @@ export type ArticleContent = {
 export type Article = {
   slug: string;
   category: ArticleCategory;
+  format?: Record<Language, string>;
   image: string;
   minutes: number;
+  keywords?: Record<Language, string[]>;
   fr: ArticleContent;
   en: ArticleContent;
 };
@@ -161,6 +164,10 @@ export const articles: Article[] = [
     category: "options",
     image: "/images/sciences.webp",
     minutes: 5,
+    keywords: {
+      fr: ["cours d’options EXETAT", "révisions par section EXETAT"],
+      en: ["EXETAT option subjects", "EXETAT revision by section"],
+    },
     fr: {
       title: "Cours d’options : organise tes révisions par section",
       excerpt: "Pédagogie, commerciale et gestion, technique : concentre-toi sur les matières de ton option.",
@@ -194,6 +201,194 @@ export const articles: Article[] = [
         [
           "Connect theory and practice",
           "For each concept, find a practical example relevant to your option. Use your notes and papers available from your school to practise, then check your answers.",
+        ],
+      ],
+    },
+  },
+  {
+    slug: "dissertation-exetat",
+    category: "exams",
+    format: { fr: "Écrit", en: "Written" },
+    image: "/images/culture.webp",
+    minutes: 6,
+    keywords: {
+      fr: ["dissertation à l’EXETAT", "épreuve de dissertation EXETAT"],
+      en: ["EXETAT dissertation", "EXETAT essay exam"],
+    },
+    fr: {
+      title: "Dissertation à l’EXETAT",
+      excerpt: "Prépare une rédaction argumentée avec une méthode claire, de la compréhension du sujet à la relecture.",
+      sections: [
+        [
+          "Comprends le sujet avant de rédiger",
+          "Repère les mots-clés et reformule la question avec tes propres mots. Délimite le thème demandé et distingue ce que tu sais de ce que tu dois encore vérifier dans tes cours.",
+        ],
+        [
+          "Construis un plan défendable",
+          "Choisis une idée principale, puis prépare deux ou trois arguments appuyés par des exemples pertinents. Organise-les dans un ordre logique et prévois une introduction qui pose le sujet ainsi qu’une conclusion qui répond clairement à la question.",
+        ],
+        [
+          "Rédige et relis avec méthode",
+          "Utilise des paragraphes distincts et des transitions simples. Garde quelques minutes pour vérifier que chaque argument soutient ton idée, que tu as répondu au sujet et que l’orthographe et la ponctuation sont soignées.",
+        ],
+      ],
+    },
+    en: {
+      title: "EXETAT dissertation",
+      excerpt: "Prepare a well-argued essay with a clear method, from understanding the prompt to proofreading.",
+      sections: [
+        [
+          "Understand the prompt before writing",
+          "Identify the key words and restate the question in your own words. Set the topic’s boundaries and distinguish what you know from what you still need to check in your lessons.",
+        ],
+        [
+          "Build a clear argument",
+          "Choose a main idea, then prepare two or three arguments supported by relevant examples. Put them in a logical order and plan an introduction that frames the topic and a conclusion that answers the question.",
+        ],
+        [
+          "Write and review carefully",
+          "Use separate paragraphs and simple transitions. Leave a few minutes to check that each argument supports your point, that you answered the prompt, and that spelling and punctuation are clear.",
+        ],
+      ],
+    },
+  },
+  {
+    slug: "jury-oral-francais-exetat",
+    category: "exams",
+    format: { fr: "Oral · Français", en: "Oral · French" },
+    image: "/images/languages.webp",
+    minutes: 5,
+    keywords: {
+      fr: ["jury oral de français à l’EXETAT", "épreuve orale de français EXETAT"],
+      en: ["EXETAT French oral jury", "EXETAT French oral exam"],
+    },
+    fr: {
+      title: "Jury oral de français à l’EXETAT",
+      excerpt: "Prépare une présentation claire en français et entraîne-toi à répondre avec assurance aux questions du jury.",
+      sections: [
+        [
+          "Prépare une présentation structurée",
+          "Organise tes idées en une courte introduction, quelques points principaux et une conclusion. Appuie-toi sur tes cours et sur les consignes données par ton enseignant plutôt que d’apprendre un texte sans le comprendre.",
+        ],
+        [
+          "Entraîne-toi à parler à voix haute",
+          "Présente ton sujet en temps limité, enregistre-toi puis écoute le rythme, l’articulation et la clarté de tes phrases. Demande à un camarade ou à un enseignant de te poser des questions de suivi.",
+        ],
+        [
+          "Écoute et réponds simplement",
+          "Laisse le jury terminer sa question. Si tu as besoin d’un éclaircissement, demande-le poliment, puis réponds directement avec une idée et un exemple. Si tu hésites, prends un instant pour organiser ta réponse.",
+        ],
+      ],
+    },
+    en: {
+      title: "EXETAT French oral jury",
+      excerpt: "Prepare a clear presentation in French and practise answering the jury’s questions with confidence.",
+      sections: [
+        [
+          "Prepare a structured presentation",
+          "Organise your ideas into a short introduction, a few main points and a conclusion. Use your lessons and your teacher’s instructions instead of memorising a text you do not understand.",
+        ],
+        [
+          "Practise speaking aloud",
+          "Present your topic within a time limit, record yourself and listen for pace, articulation and clear sentences. Ask a classmate or teacher to follow up with questions.",
+        ],
+        [
+          "Listen and answer clearly",
+          "Let the jury finish its question. If you need clarification, ask politely, then answer directly with one idea and an example. If you hesitate, take a moment to organise your response.",
+        ],
+      ],
+    },
+  },
+  {
+    slug: "jury-oral-section-exetat",
+    category: "exams",
+    format: { fr: "Oral · Section", en: "Oral · Section" },
+    image: "/images/sciences.webp",
+    minutes: 5,
+    keywords: {
+      fr: ["jury oral de section à l’EXETAT", "épreuve orale de section EXETAT"],
+      en: ["EXETAT section oral jury", "EXETAT section oral exam"],
+    },
+    fr: {
+      title: "Jury oral de section à l’EXETAT",
+      excerpt: "Révise les matières principales de ta section et apprends à expliquer ton raisonnement à l’oral.",
+      sections: [
+        [
+          "Révise le programme de ta section",
+          "Demande à ton enseignant quelles matières et notions sont concernées par l’épreuve. Fais une liste des sujets à revoir et appuie-toi sur le programme officiel et tes notes de cours.",
+        ],
+        [
+          "Relie les notions à des exemples",
+          "Pour chaque thème, prépare une définition, une idée essentielle et un exemple adapté à ta section. Entraîne-toi à expliquer pourquoi ta réponse est pertinente, pas seulement à réciter une formule.",
+        ],
+        [
+          "Structure tes réponses",
+          "Écoute toute la question, annonce brièvement ton idée, puis développe-la dans un ordre logique. Si tu ne connais pas une réponse, reste calme et explique ce que tu sais sans inventer.",
+        ],
+      ],
+    },
+    en: {
+      title: "EXETAT section oral jury",
+      excerpt: "Review the main subjects in your section and practise explaining your reasoning aloud.",
+      sections: [
+        [
+          "Review your section’s syllabus",
+          "Ask your teacher which subjects and concepts the exam covers. Make a list of topics to revisit and use the official syllabus and your class notes.",
+        ],
+        [
+          "Connect concepts to examples",
+          "For each topic, prepare a definition, a key idea and an example relevant to your section. Practise explaining why your answer makes sense instead of only reciting a formula.",
+        ],
+        [
+          "Structure your answers",
+          "Listen to the full question, briefly state your idea, then explain it in a logical order. If you do not know an answer, stay calm and explain what you do know without making things up.",
+        ],
+      ],
+    },
+  },
+  {
+    slug: "jury-oral-anglais-exetat",
+    category: "exams",
+    format: { fr: "Oral · Anglais", en: "Oral · English" },
+    image: "/images/languages.webp",
+    minutes: 5,
+    keywords: {
+      fr: ["jury oral d’anglais à l’EXETAT", "épreuve orale d’anglais EXETAT"],
+      en: ["EXETAT English oral jury", "EXETAT English oral exam"],
+    },
+    fr: {
+      title: "Jury oral d’anglais à l’EXETAT",
+      excerpt: "Améliore ta compréhension et ton expression orale en anglais avec une pratique régulière et ciblée.",
+      sections: [
+        [
+          "Pratique un peu chaque jour",
+          "Écoute un court dialogue adapté à ton niveau, puis répète quelques phrases à voix haute. Note les expressions utiles et vérifie leur sens dans tes ressources de cours.",
+        ],
+        [
+          "Prépare des réponses complètes",
+          "Entraîne-toi à parler de sujets familiers comme tes études, tes activités et ton environnement. Réponds avec une phrase complète, ajoute un détail et utilise des mots de liaison simples.",
+        ],
+        [
+          "Garde le fil de la conversation",
+          "Écoute attentivement avant de répondre. Si tu ne comprends pas une question, demande poliment de la répéter. Parle à un rythme régulier et reformule plutôt que de t’arrêter sur un mot oublié.",
+        ],
+      ],
+    },
+    en: {
+      title: "EXETAT English oral jury",
+      excerpt: "Improve your English listening and speaking with regular, focused practice.",
+      sections: [
+        [
+          "Practise a little every day",
+          "Listen to a short dialogue at your level, then repeat a few sentences aloud. Note useful expressions and check their meaning in your learning materials.",
+        ],
+        [
+          "Prepare complete answers",
+          "Practise speaking about familiar topics such as your studies, activities and surroundings. Answer in a full sentence, add a detail and use simple linking words.",
+        ],
+        [
+          "Keep the conversation moving",
+          "Listen carefully before responding. If you do not understand a question, politely ask for it to be repeated. Speak at a steady pace and rephrase instead of stopping over a forgotten word.",
         ],
       ],
     },
@@ -286,28 +481,6 @@ export const copy = {
     complementaryExamsTitle: "Les épreuves complémentaires",
     complementaryExamsIntro:
       "En plus des quatre épreuves écrites, les candidats passent aussi ces épreuves spéciales de l’EXETAT.",
-    complementaryExams: [
-      [
-        "Écrit",
-        "Dissertation à l’EXETAT",
-        "Rédaction argumentée sur un sujet de culture générale ou d’actualité.",
-      ],
-      [
-        "Oral",
-        "Jury oral de français à l’EXETAT",
-        "Présentation et défense orale en langue française devant un jury.",
-      ],
-      [
-        "Oral",
-        "Jury oral de section à l’EXETAT",
-        "Épreuve orale portant sur les matières principales de ta section.",
-      ],
-      [
-        "Oral",
-        "Jury oral d’anglais à l’EXETAT",
-        "Expression et compréhension orale en anglais devant un jury.",
-      ],
-    ],
     resourcesLabel: "UN PEU DE LECTURE, BEAUCOUP DE PROGRÈS",
     resourcesTitle: "Les ressources pour aller plus loin.",
     resourcesIntro:
@@ -409,28 +582,6 @@ export const copy = {
     complementaryExamsTitle: "Additional EXETAT exams",
     complementaryExamsIntro:
       "Alongside the four written exams, candidates also take these special EXETAT exams.",
-    complementaryExams: [
-      [
-        "Written",
-        "EXETAT dissertation",
-        "An argumentative essay on a general knowledge or current affairs topic.",
-      ],
-      [
-        "Oral",
-        "EXETAT French oral jury",
-        "An oral presentation and defense in French before a jury.",
-      ],
-      [
-        "Oral",
-        "EXETAT section oral jury",
-        "An oral exam on the main subjects in your section.",
-      ],
-      [
-        "Oral",
-        "EXETAT English oral jury",
-        "English speaking and listening skills assessed before a jury.",
-      ],
-    ],
     resourcesLabel: "A LITTLE READING, A LOT OF PROGRESS",
     resourcesTitle: "Resources to take you further.",
     resourcesIntro: "Practical tips and study guides to prepare for every EXETAT subject.",
@@ -489,7 +640,7 @@ export const seoCopy = {
     description:
       "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources et informations sur la dissertation EXETAT, les jurys oraux de français et d’anglais et les épreuves complémentaires.",
     keywords:
-      "EXETAT, préparation EXETAT, Examen d’État RDC, dissertation EXETAT, épreuve dissertation, épreuves complémentaires EXETAT, jury oral français EXETAT, jury oral anglais EXETAT, sciences, cours d’options, culture générale, langues",
+      "EXETAT, préparation EXETAT, Examen d’État RDC, dissertation à l’EXETAT, jury oral de français à l’EXETAT, jury oral de section à l’EXETAT, jury oral d’anglais à l’EXETAT, épreuves complémentaires EXETAT, sciences, cours d’options, culture générale, langues",
     defaultDescription:
       "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources et informations sur la dissertation et les épreuves orales de l’EXETAT.",
     defaultTitle: "Exetatest — Prépare ton EXETAT",
@@ -510,7 +661,7 @@ export const seoCopy = {
     description:
       "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources and information on the EXETAT dissertation, French and English oral juries, and additional exams.",
     keywords:
-      "EXETAT, EXETAT preparation, State Exam DRC, EXETAT dissertation, EXETAT essay, EXETAT oral exam, French oral jury, English oral jury, additional EXETAT exams, sciences, option subjects, general knowledge, languages",
+      "EXETAT, EXETAT preparation, State Exam DRC, EXETAT dissertation, EXETAT French oral jury, EXETAT section oral jury, EXETAT English oral jury, additional EXETAT exams, sciences, option subjects, general knowledge, languages",
     defaultDescription:
       "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources and information on the EXETAT dissertation and oral exams.",
     defaultTitle: "Exetatest — Prepare for your EXETAT",
