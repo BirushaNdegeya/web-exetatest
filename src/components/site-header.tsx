@@ -42,10 +42,10 @@ export function SiteHeader({
         <MobileNav lang={lang} />
         <NextMuiLink
           href={variant === "landing" ? "#home" : withSearch("/", { lang })}
-          aria-label="Exetatest"
+          aria-label="Exetat Test"
           sx={{ display: "inline-flex", flexShrink: 0 }}
         >
-          <Brand compact />
+          <Brand />
         </NextMuiLink>
         <Box
           sx={{

@@ -43,7 +43,7 @@ export function MobileNav({ lang }: { lang: Language }) {
         }}
       >
         <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
-          <Brand compact />
+          <Brand />
           <IconButton aria-label={t.closeMenu} onClick={() => setOpen(false)}>
             <MaterialSymbol name="close" />
           </IconButton>

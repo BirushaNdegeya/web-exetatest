@@ -41,8 +41,8 @@ export function SiteFooter({
     >
       <Grid container spacing={4} sx={{ pb: 3 }}>
         <Grid size={{ xs: 12, md: 4 }}>
-          <MuiLink href="#home" aria-label="Exetatest" sx={{ color: "inherit" }}>
-            <Brand compact />
+          <MuiLink href="#home" aria-label="Exetat Test" sx={{ color: "inherit" }}>
+            <Brand />
           </MuiLink>
           <Typography
             variant="bodyMedium"
