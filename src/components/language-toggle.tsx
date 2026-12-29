@@ -2,7 +2,6 @@
 
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Divider from "@mui/material/Divider";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { copy, type Language } from "@/lib/exetatest";
 
@@ -23,41 +22,37 @@ export function LanguageToggle({ lang }: { lang: Language }) {
     <Box
       role="group"
       aria-label={t.chooseLanguage}
-      sx={{ display: "flex", alignItems: "center", gap: 0.5 }}
+      sx={{
+        display: "flex",
+        alignItems: "center",
+        p: 0.5,
+        gap: 0.5,
+        borderRadius: "var(--md-sys-shape-full)",
+        bgcolor: "var(--md-sys-color-surface-container-high)",
+      }}
     >
-      <Button
-        aria-label="Français"
-        aria-pressed={lang === "fr"}
-        onClick={() => setLanguage("fr")}
-        sx={{
-          minWidth: 48,
-          minHeight: 48,
-          px: 0.75,
-          py: 0.5,
-          fontSize: 12,
-          fontWeight: 800,
-          color: lang === "fr" ? "primary.main" : "text.secondary",
-        }}
-      >
-        FR
-      </Button>
-      <Divider orientation="vertical" flexItem sx={{ my: 0.75 }} />
-      <Button
-        aria-label="English"
-        aria-pressed={lang === "en"}
-        onClick={() => setLanguage("en")}
-        sx={{
-          minWidth: 48,
-          minHeight: 48,
-          px: 0.75,
-          py: 0.5,
-          fontSize: 12,
-          fontWeight: 800,
-          color: lang === "en" ? "primary.main" : "text.secondary",
-        }}
-      >
-        EN
-      </Button>
+      {(["fr", "en"] as const).map((code) => {
+        const selected = lang === code;
+        return (
+          <Button
+            key={code}
+            aria-label={code === "fr" ? "Français" : "English"}
+            aria-pressed={selected}
+            onClick={() => setLanguage(code)}
+            variant={selected ? "tonal" : "text"}
+            sx={{
+              minWidth: 48,
+              minHeight: 40,
+              px: 1.5,
+              color: selected
+                ? "var(--md-sys-color-on-secondary-container)"
+                : "var(--md-sys-color-on-surface-variant)",
+            }}
+          >
+            {code.toUpperCase()}
+          </Button>
+        );
+      })}
     </Box>
   );
 }

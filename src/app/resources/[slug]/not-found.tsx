@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
 import Typography from "@mui/material/Typography";
+import { AppShell } from "@/components/app-shell";
 import { NextButton } from "@/components/mui-next";
 
 export const metadata: Metadata = {
@@ -11,15 +11,15 @@ export const metadata: Metadata = {
 
 export default function ResourceNotFound() {
   return (
-    <Container component="main" sx={{ py: 8 }}>
-      <Box>
-        <Typography component="h1" sx={{ fontSize: 36, mb: 2 }}>
+    <AppShell lang="fr" variant="document">
+      <Box sx={{ maxWidth: 560, py: 6 }}>
+        <Typography component="h1" variant="headlineLarge" sx={{ mb: 2 }}>
           Ressource introuvable / Resource not found
         </Typography>
         <NextButton href="/" variant="contained">
           Accueil / Home
         </NextButton>
       </Box>
-    </Container>
+    </AppShell>
   );
 }

@@ -12,8 +12,10 @@ export default function Loading() {
         gap: 2,
       }}
     >
-      <CircularProgress color="primary" />
-      <Typography color="text.secondary">Chargement… / Loading…</Typography>
+      <CircularProgress sx={{ color: "var(--md-sys-color-primary)" }} />
+      <Typography variant="bodyMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+        Chargement… / Loading…
+      </Typography>
     </Box>
   );
 }

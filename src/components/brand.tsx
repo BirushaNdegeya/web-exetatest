@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
 export function Brand({ compact = false }: { compact?: boolean }) {
-  const size = compact ? 33 : 38;
+  const size = compact ? 32 : 36;
   return (
     <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1.25 }}>
       <Image
@@ -12,24 +12,14 @@ export function Brand({ compact = false }: { compact?: boolean }) {
         width={size}
         height={size}
         priority
-        style={{ borderRadius: 11 }}
+        style={{ borderRadius: "var(--md-sys-shape-md)" }}
       />
       <Typography
         component="span"
-        sx={{
-          fontWeight: 900,
-          fontSize: compact ? 25 : 27,
-          letterSpacing: "-1.2px",
-          lineHeight: 1,
-        }}
+        variant="titleLarge"
+        sx={{ color: "var(--md-sys-color-on-surface)" }}
       >
-        exeta
-        <Box component="span" sx={{ color: "primary.main" }}>
-          test
-        </Box>
-        <Box component="span" sx={{ color: "primary.main" }}>
-          .
-        </Box>
+        Exetatest
       </Typography>
     </Box>
   );

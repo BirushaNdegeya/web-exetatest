@@ -1,135 +1,125 @@
-import NorthEastIcon from "@mui/icons-material/NorthEast";
 import Box from "@mui/material/Box";
-import Container from "@mui/material/Container";
+import Divider from "@mui/material/Divider";
 import Grid from "@mui/material/Grid";
 import MuiLink from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { Brand } from "@/components/brand";
+import { MaterialSymbol } from "@/components/material-symbol";
 import { copy, facebookUrl, sectionIds, type Language } from "@/lib/exetatest";
 
-function Flag() {
-  return (
-    <Box
-      component="span"
-      aria-hidden
-      sx={{
-        width: 15,
-        height: 11,
-        display: "inline-block",
-        borderRadius: "2px",
-        background: "linear-gradient(150deg, #3D6F86 40%, #C9A227 41%, #C44536 46%, #C44536 56%, #C9A227 57%, #3D6F86 62%)",
-      }}
-    />
-  );
-}
-
-export function SiteFooter({ lang }: { lang: Language }) {
+export function SiteFooter({
+  lang,
+  compact = false,
+}: {
+  lang: Language;
+  compact?: boolean;
+}) {
   const t = copy[lang];
 
+  if (compact) {
+    return (
+      <Box component="footer" sx={{ px: { xs: 2, sm: 3, lg: 4 }, pb: 3 }}>
+        <Divider sx={{ mb: 2, borderColor: "var(--md-sys-color-outline-variant)" }} />
+        <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+          © 2026 Exetatest. {t.rights}
+        </Typography>
+      </Box>
+    );
+  }
+
   return (
-    <Box component="footer" sx={{ pt: { xs: 5, md: 8 } }}>
-      <Container>
-        <Grid container spacing={4} sx={{ pb: 5 }}>
-          <Grid size={{ xs: 12, md: 4 }}>
-            <MuiLink href="#home" aria-label="Exetatest">
-              <Brand compact />
-            </MuiLink>
-            <Typography sx={{ mt: 2, fontSize: 13, color: "text.secondary", maxWidth: 235, lineHeight: 1.85 }}>
-              {t.footerText}
-            </Typography>
-          </Grid>
-          <Grid size={{ xs: 6, md: 2 }}>
-            <Typography component="h3" sx={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.3, mb: 2 }}>
-              {t.navigation}
-            </Typography>
-            <Stack spacing={1.25}>
-              {t.nav.map((name, index) => (
-                <MuiLink key={name} href={`#${sectionIds[index]}`} sx={{ fontSize: 13, color: "text.secondary" }}>
-                  {name}
-                </MuiLink>
-              ))}
-            </Stack>
-          </Grid>
-          <Grid size={{ xs: 6, md: 4 }}>
-            <Typography component="h3" sx={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.3, mb: 2 }}>
-              {t.legal}
-            </Typography>
-            <Stack spacing={1.25}>
-              <MuiLink href="/privacy-policy" sx={{ fontSize: 13, color: "text.secondary" }}>
-                {t.privacy}
-              </MuiLink>
-              <MuiLink href="/terms-of-service" sx={{ fontSize: 13, color: "text.secondary" }}>
-                {t.terms}
-              </MuiLink>
-              <MuiLink href="/delete-data-request" sx={{ fontSize: 13, color: "text.secondary" }}>
-                {t.delete}
-              </MuiLink>
-            </Stack>
-          </Grid>
-          <Grid size={{ xs: 12, md: 2 }}>
-            <Typography component="h3" sx={{ fontSize: 11, fontWeight: 800, letterSpacing: 1.3, mb: 2 }}>
-              {t.follow}
-            </Typography>
-            <MuiLink
-              href={facebookUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{ display: "inline-flex", alignItems: "center", gap: 1, color: "text.secondary", fontSize: 13 }}
-            >
-              <Box
-                component="span"
-                sx={{
-                  width: 25,
-                  height: 25,
-                  display: "grid",
-                  placeItems: "center",
-                  border: 1,
-                  borderColor: "divider",
-                  borderRadius: 1,
-                  color: "primary.main",
-                  fontWeight: 900,
-                }}
-              >
-                f
-              </Box>
-              Facebook
-              <NorthEastIcon sx={{ fontSize: 15 }} />
-            </MuiLink>
-          </Grid>
+    <Box
+      component="footer"
+      sx={{
+        px: { xs: 2, sm: 3, lg: 4 },
+        pt: 4,
+        pb: 3,
+        bgcolor: "var(--md-sys-color-surface-container-low)",
+        borderTop: "1px solid var(--md-sys-color-outline-variant)",
+      }}
+    >
+      <Grid container spacing={4} sx={{ pb: 3 }}>
+        <Grid size={{ xs: 12, md: 4 }}>
+          <MuiLink href="#home" aria-label="Exetatest" sx={{ color: "inherit" }}>
+            <Brand compact />
+          </MuiLink>
+          <Typography
+            variant="bodyMedium"
+            sx={{ mt: 2, color: "var(--md-sys-color-on-surface-variant)", maxWidth: 280 }}
+          >
+            {t.footerText}
+          </Typography>
         </Grid>
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={1.5}
-          sx={{
-            justifyContent: "space-between",
-            borderTop: 1,
-            borderColor: "divider",
-            py: 2.5,
-            color: "text.secondary",
-            fontSize: 12,
-          }}
-        >
-          <Typography sx={{ fontSize: 12 }}>© 2026 Exetatest. {t.rights}</Typography>
-          <Stack direction="row" spacing={1} sx={{ alignItems: "center" }}>
-            <Typography sx={{ fontSize: 12 }}>{t.footerNote}</Typography>
-            <Flag />
+        <Grid size={{ xs: 6, md: 2 }}>
+          <Typography variant="titleSmall" sx={{ mb: 2 }}>
+            {t.navigation}
+          </Typography>
+          <Stack spacing={1.25}>
+            {t.nav.map((name, index) => (
+              <MuiLink
+                key={name}
+                href={`#${sectionIds[index]}`}
+                sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+              >
+                <Typography variant="bodyMedium">{name}</Typography>
+              </MuiLink>
+            ))}
           </Stack>
-        </Stack>
-      </Container>
+        </Grid>
+        <Grid size={{ xs: 6, md: 4 }}>
+          <Typography variant="titleSmall" sx={{ mb: 2 }}>
+            {t.legal}
+          </Typography>
+          <Stack spacing={1.25}>
+            <MuiLink href="/privacy-policy" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+              <Typography variant="bodyMedium">{t.privacy}</Typography>
+            </MuiLink>
+            <MuiLink href="/terms-of-service" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+              <Typography variant="bodyMedium">{t.terms}</Typography>
+            </MuiLink>
+            <MuiLink href="/delete-data-request" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+              <Typography variant="bodyMedium">{t.delete}</Typography>
+            </MuiLink>
+          </Stack>
+        </Grid>
+        <Grid size={{ xs: 12, md: 2 }}>
+          <Typography variant="titleSmall" sx={{ mb: 2 }}>
+            {t.follow}
+          </Typography>
+          <MuiLink
+            href={facebookUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 1,
+              color: "var(--md-sys-color-on-surface-variant)",
+            }}
+          >
+            <MaterialSymbol name="public" size={20} />
+            <Typography variant="bodyMedium">Facebook</Typography>
+          </MuiLink>
+        </Grid>
+      </Grid>
+      <Divider sx={{ borderColor: "var(--md-sys-color-outline-variant)" }} />
+      <Stack
+        direction={{ xs: "column", sm: "row" }}
+        spacing={1.5}
+        sx={{ justifyContent: "space-between", pt: 2 }}
+      >
+        <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+          © 2026 Exetatest. {t.rights}
+        </Typography>
+        <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+          {t.footerNote}
+        </Typography>
+      </Stack>
     </Box>
   );
 }
 
 export function ArticleFooter({ lang }: { lang: Language }) {
-  const t = copy[lang];
-  return (
-    <Box component="footer" sx={{ borderTop: 1, borderColor: "divider" }}>
-      <Container sx={{ py: 3 }}>
-        <Typography sx={{ color: "text.secondary", fontSize: 13 }}>
-          © 2026 Exetatest. {t.rights}
-        </Typography>
-      </Container>
-    </Box>
-  );
+  return <SiteFooter lang={lang} compact />;
 }

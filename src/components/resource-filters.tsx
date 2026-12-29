@@ -1,17 +1,12 @@
 "use client";
 
-import GridViewIcon from "@mui/icons-material/GridView";
-import ScienceIcon from "@mui/icons-material/Science";
-import SchoolIcon from "@mui/icons-material/School";
-import PublicIcon from "@mui/icons-material/Public";
-import TranslateIcon from "@mui/icons-material/Translate";
-import AssignmentIcon from "@mui/icons-material/Assignment";
-import Button from "@mui/material/Button";
+import Chip from "@mui/material/Chip";
 import Stack from "@mui/material/Stack";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { MaterialSymbol } from "@/components/material-symbol";
 import { categories, copy, type Language } from "@/lib/exetatest";
 
-const icons = [GridViewIcon, ScienceIcon, SchoolIcon, PublicIcon, TranslateIcon, AssignmentIcon];
+const icons = ["grid_view", "science", "school", "public", "translate", "assignment"];
 
 export function ResourceFilters({
   lang,
@@ -39,36 +34,30 @@ export function ResourceFilters({
       useFlexGap
       role="group"
       aria-label={t.resourceCategories}
-      sx={{ flexWrap: "wrap", mt: 3.5, mb: 3.5 }}
+      sx={{ flexWrap: "wrap", mt: 3, mb: 3 }}
     >
       {categories.map((category, index) => {
-        const Icon = icons[index] ?? GridViewIcon;
         const active = activeCategory === category.id;
         return (
-          <Button
+          <Chip
             key={category.id}
+            clickable
             aria-pressed={active}
             onClick={() => setCategory(category.id)}
-            startIcon={<Icon sx={{ fontSize: 15 }} />}
+            icon={<MaterialSymbol name={icons[index] ?? "grid_view"} size={18} />}
+            label={category[lang]}
+            variant={active ? "filled" : "outlined"}
             sx={{
-              height: 32,
-              minHeight: 48,
-              borderRadius: 8,
-              border: 1,
-              borderColor: active ? "primary.main" : "divider",
-              bgcolor: active ? "primary.main" : "transparent",
-              color: active ? "primary.contrastText" : "text.secondary",
-              fontSize: 12,
-              fontWeight: 700,
-              px: 1.75,
-              py: 1,
-              "&:hover": {
-                bgcolor: active ? "primary.dark" : "background.paper",
-              },
+              minHeight: 32,
+              bgcolor: active
+                ? "var(--md-sys-color-secondary-container)"
+                : "transparent",
+              color: active
+                ? "var(--md-sys-color-on-secondary-container)"
+                : "var(--md-sys-color-on-surface-variant)",
+              "& .MuiChip-icon": { color: "inherit", ml: 1 },
             }}
-          >
-            {category[lang]}
-          </Button>
+          />
         );
       })}
     </Stack>

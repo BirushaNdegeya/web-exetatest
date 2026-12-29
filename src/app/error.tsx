@@ -26,13 +26,14 @@ export default function Error({
         placeItems: "center",
         px: 2,
         textAlign: "center",
+        bgcolor: "var(--md-sys-color-surface)",
       }}
     >
       <Box sx={{ maxWidth: 420 }}>
-        <Typography component="h1" sx={{ fontSize: 22, fontWeight: 700 }}>
+        <Typography component="h1" variant="headlineSmall">
           This page didn&apos;t load
         </Typography>
-        <Typography sx={{ mt: 1, color: "text.secondary" }}>
+        <Typography variant="bodyLarge" sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}>
           Something went wrong on our end. You can try refreshing or head back home.
         </Typography>
         <Stack direction="row" spacing={1} sx={{ mt: 3, justifyContent: "center", flexWrap: "wrap" }}>

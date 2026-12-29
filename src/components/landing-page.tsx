@@ -1,32 +1,22 @@
 import { Suspense } from "react";
 import Image from "next/image";
-import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
-import NorthEastIcon from "@mui/icons-material/NorthEast";
-import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import WifiOffIcon from "@mui/icons-material/WifiOff";
-import SchoolIcon from "@mui/icons-material/School";
-import ChatBubbleOutlinedIcon from "@mui/icons-material/ChatBubbleOutlined";
-import MenuBookIcon from "@mui/icons-material/MenuBook";
-import TrendingUpIcon from "@mui/icons-material/TrendingUp";
-import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import AccessTimeIcon from "@mui/icons-material/AccessTime";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
-import Container from "@mui/material/Container";
+import Chip from "@mui/material/Chip";
 import Grid from "@mui/material/Grid";
-import MuiLink from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { AppShell } from "@/components/app-shell";
 import { Downloads } from "@/components/downloads";
 import { FaqSection } from "@/components/faq-section";
-import { NextMuiLink } from "@/components/mui-next";
 import { HtmlLang } from "@/components/html-lang";
 import { JsonLd } from "@/components/json-ld";
+import { MaterialSymbol } from "@/components/material-symbol";
+import { NextMuiLink } from "@/components/mui-next";
 import { PhonePreview } from "@/components/phone-preview";
 import { ResourceFilters } from "@/components/resource-filters";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import {
   categories,
   copy,
@@ -41,38 +31,19 @@ import { faqJsonLdEntities } from "@/lib/faq";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import type { FAQPage, MobileApplication, WebSite, WithContext } from "schema-dts";
 
-const featureIcons = [ChatBubbleOutlinedIcon, MenuBookIcon, TrendingUpIcon, WifiOffIcon];
+const featureIcons = ["quiz", "menu_book", "trending_up", "wifi_off"];
 const statValues = ["500+", "7+", "4", "100%"];
-
-function Flag() {
-  return (
-    <Box
-      component="span"
-      aria-hidden
-      sx={{
-        width: 15,
-        height: 11,
-        display: "inline-block",
-        borderRadius: "2px",
-        background:
-          "linear-gradient(150deg, #3D6F86 40%, #C9A227 41%, #C44536 46%, #C44536 56%, #C9A227 57%, #3D6F86 62%)",
-      }}
-    />
-  );
-}
 
 function ArticleCard({
   article,
   lang,
   read,
   minutes,
-  columns = 4,
 }: {
   article: Article;
   lang: Language;
   read: string;
   minutes: string;
-  columns?: 3 | 4;
 }) {
   const href = withSearch(`/resources/${article.slug}`, { lang });
   const categoryLabel =
@@ -80,96 +51,73 @@ function ArticleCard({
     categories.find((item) => item.id === article.category)?.[lang];
 
   return (
-    <Grid size={columns === 3 ? { xs: 12, sm: 6, md: 3 } : { xs: 12, md: 4 }}>
-      <Card
-        component="article"
-        sx={{ height: "100%", overflow: "hidden", display: "flex", flexDirection: "column" }}
-      >
+    <Card
+      component="article"
+      sx={{
+        height: "100%",
+        overflow: "hidden",
+        display: "flex",
+        flexDirection: "column",
+        bgcolor: "var(--md-sys-color-surface-container-low)",
+      }}
+    >
+      <NextMuiLink href={href} aria-label={article[lang].title} sx={{ display: "block", height: 168 }}>
+        <Image
+          src={article.image}
+          alt={article[lang].title}
+          width={720}
+          height={720}
+          style={{ width: "100%", height: "100%", objectFit: "cover" }}
+        />
+      </NextMuiLink>
+      <CardContent sx={{ display: "flex", flexDirection: "column", flex: 1, p: 2.5 }}>
+        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 1.5, gap: 1 }}>
+          <Chip size="small" label={categoryLabel} />
+          <Typography variant="labelMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+            {article.minutes} {minutes}
+          </Typography>
+        </Stack>
+        <Typography component="h3" variant="titleMedium">
+          <NextMuiLink href={href} sx={{ color: "var(--md-sys-color-on-surface)" }}>
+            {article[lang].title}
+          </NextMuiLink>
+        </Typography>
+        <Typography
+          variant="bodyMedium"
+          sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1, mb: 2 }}
+        >
+          {article[lang].excerpt}
+        </Typography>
         <NextMuiLink
           href={href}
-          aria-label={article[lang].title}
-          sx={{ position: "relative", display: "block", height: 180 }}
+          sx={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 0.75,
+            mt: "auto",
+            color: "var(--md-sys-color-primary)",
+          }}
         >
-          <Image
-            src={article.image}
-            alt={article[lang].title}
-            width={720}
-            height={720}
-            style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "center 55%" }}
-          />
-          <Box
-            sx={{
-              position: "absolute",
-              right: 13,
-              bottom: 13,
-              width: 31,
-              height: 31,
-              borderRadius: "50%",
-              bgcolor: "background.paper",
-              display: "grid",
-              placeItems: "center",
-            }}
-          >
-            <NorthEastIcon sx={{ fontSize: 19 }} />
-          </Box>
+          <Typography variant="labelLarge">{read}</Typography>
+          <MaterialSymbol name="arrow_forward" size={18} />
         </NextMuiLink>
-        <CardContent sx={{ display: "flex", flexDirection: "column", flex: 1 }}>
-          <Stack direction="row" sx={{ justifyContent: "space-between", mb: 1.5 }}>
-            <Typography
-              sx={{
-                fontSize: 11,
-                fontWeight: 800,
-                color: "primary.main",
-                px: 1,
-                py: 0.5,
-                borderRadius: 1,
-                bgcolor: "secondary.main",
-              }}
-            >
-              {categoryLabel}
-            </Typography>
-            <Stack direction="row" spacing={0.5} sx={{ alignItems: "center", color: "text.secondary" }}>
-              <AccessTimeIcon sx={{ fontSize: 12 }} />
-              <Typography sx={{ fontSize: 11 }}>
-                {article.minutes} {minutes}
-              </Typography>
-            </Stack>
-          </Stack>
-          <Typography component="h3" sx={{ fontSize: 18 }}>
-            <NextMuiLink href={href} sx={{ color: "inherit" }}>
-              {article[lang].title}
-            </NextMuiLink>
-          </Typography>
-          <Typography
-            sx={{ fontSize: 13, lineHeight: 1.8, color: "text.secondary", mt: 1.25, mb: 2 }}
-          >
-            {article[lang].excerpt}
-          </Typography>
-          <NextMuiLink
-            href={href}
-            sx={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 1,
-              color: "primary.main",
-              fontWeight: 800,
-              fontSize: 13,
-              mt: "auto",
-            }}
-          >
-            {read}
-            <ArrowForwardIcon sx={{ fontSize: 15 }} />
-          </NextMuiLink>
-        </CardContent>
-      </Card>
-    </Grid>
+      </CardContent>
+    </Card>
   );
 }
 
-export function LandingPage({ lang, category }: { lang: Language; category: string }) {
+export function LandingPage({
+  lang,
+  category,
+  query = "",
+}: {
+  lang: Language;
+  category: string;
+  query?: string;
+}) {
   const t = copy[lang];
   const seo = seoCopy[lang];
-  const displayed = filterArticles(category);
+  const displayed = filterArticles(category, query);
   const complementaryExams = filterArticles("exams");
 
   const appJsonLd: WithContext<MobileApplication> = {
@@ -205,328 +153,265 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
       <JsonLd data={appJsonLd} />
       <JsonLd data={websiteJsonLd} />
       <JsonLd data={faqJsonLd} />
-      <MuiLink
-        href="#main"
-        sx={{
-          position: "fixed",
-          top: -100,
-          left: 20,
-          bgcolor: "primary.main",
-          color: "primary.contrastText",
-          zIndex: 200,
-          px: 1.5,
-          py: 1.25,
-          "&:focus": { top: 12 },
-        }}
-      >
-        {t.skip}
-      </MuiLink>
-      <SiteHeader lang={lang} />
-      <Box component="main" id="main">
-        <Container
+      <AppShell lang={lang} variant="landing">
+        <Box
           component="section"
           id="home"
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "1.07fr 1fr" },
+            gridTemplateColumns: { xs: "1fr", lg: "1.1fr 0.9fr" },
             alignItems: "center",
-            minHeight: { md: 655 },
-            gap: 3,
-            pt: { xs: 4.5, md: 4 },
-            pb: 4,
+            gap: 4,
+            pb: { xs: 4, md: 6 },
           }}
         >
           <Box>
-            <Stack
-              direction="row"
-              spacing={1}
+            <Chip
+              label={t.badge}
               sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                bgcolor: "secondary.main",
-                border: 1,
-                borderColor: "divider",
-                borderRadius: 30,
-                px: 1.5,
-                py: 1,
+                bgcolor: "var(--md-sys-color-primary-container)",
+                color: "var(--md-sys-color-on-primary-container)",
               }}
-            >
-              <Box sx={{ width: 5, height: 5, bgcolor: "primary.main", borderRadius: "50%" }} />
-              <Typography sx={{ color: "primary.main", fontSize: 10, fontWeight: 900, letterSpacing: 1.15 }}>
-                {t.badge}
-              </Typography>
-            </Stack>
+            />
             <Typography
               component="h1"
+              variant="displaySmall"
               sx={{
-                mt: 3,
-                fontSize: { xs: 36, sm: 45, md: 57 },
-                fontWeight: 400,
-                lineHeight: { xs: "44px", sm: "52px", md: "64px" },
-                letterSpacing: { xs: "0px", sm: "0px", md: "-0.25px" },
+                mt: 2.5,
+                fontSize: { xs: "var(--md-sys-typescale-display-small-size)", md: "var(--md-sys-typescale-display-large-size)" },
+                lineHeight: { xs: "var(--md-sys-typescale-display-small-line)", md: "var(--md-sys-typescale-display-large-line)" },
               }}
             >
-              {t.headline}
-              <br />
-              <Box component="span" sx={{ color: "primary.main", position: "relative", display: "inline-block" }}>
+              {t.headline}{" "}
+              <Box component="span" sx={{ color: "var(--md-sys-color-primary)" }}>
                 {t.headline2}
-                <Box
-                  component="svg"
-                  viewBox="0 0 380 16"
-                  preserveAspectRatio="none"
-                  aria-hidden
-                  sx={{ position: "absolute", bottom: -6, left: 0, width: "100%", height: 12, stroke: "mint.main", strokeWidth: 5, fill: "none", zIndex: -1 }}
-                >
-                  <path d="M3 11Q160-4 377 8" />
-                </Box>
-              </Box>
-              <br />
-              <Box component="span" sx={{ fontSize: { xs: 24, md: 28 }, lineHeight: { xs: "32px", md: "36px" }, letterSpacing: "0px", display: "inline-block", mt: 1 }}>
-                {t.headline3}
               </Box>
             </Typography>
-            <Typography sx={{ color: "text.secondary", fontSize: 15, lineHeight: 1.9, maxWidth: 445, mt: 3 }}>
+            <Typography variant="headlineSmall" sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}>
+              {t.headline3}
+            </Typography>
+            <Typography
+              variant="bodyLarge"
+              sx={{ color: "var(--md-sys-color-on-surface-variant)", maxWidth: 520, mt: 2.5 }}
+            >
               {t.intro}
             </Typography>
             <Downloads lang={lang} />
-            <Stack direction="row" spacing={2.5} sx={{ mt: 2.25, color: "text.secondary", flexWrap: "wrap" }}>
+            <Stack direction="row" spacing={2} sx={{ mt: 2, flexWrap: "wrap" }}>
               <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                <CheckCircleIcon sx={{ fontSize: 15, color: "primary.main" }} />
-                <Typography sx={{ fontSize: 12 }}>{t.free}</Typography>
+                <Box sx={{ color: "var(--md-sys-color-primary)" }}>
+                  <MaterialSymbol name="check_circle" size={18} />
+                </Box>
+                <Typography variant="bodySmall">{t.free}</Typography>
               </Stack>
               <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
-                <WifiOffIcon sx={{ fontSize: 15, color: "primary.main" }} />
-                <Typography sx={{ fontSize: 12 }}>{t.offline}</Typography>
+                <Box sx={{ color: "var(--md-sys-color-primary)" }}>
+                  <MaterialSymbol name="wifi_off" size={18} />
+                </Box>
+                <Typography variant="bodySmall">{t.offline}</Typography>
               </Stack>
             </Stack>
-            <MuiLink
-              href="#features"
-              sx={{ display: "inline-flex", alignItems: "center", gap: 1.25, color: "primary.main", fontSize: 13, fontWeight: 800, mt: 3.5 }}
-            >
+            <Button href="#features" variant="text" endIcon={<MaterialSymbol name="arrow_forward" size={18} />} sx={{ mt: 2 }}>
               {t.learn}
-              <ArrowForwardIcon sx={{ fontSize: 16 }} />
-            </MuiLink>
+            </Button>
           </Box>
           <PhonePreview lang={lang} />
-        </Container>
+        </Box>
 
-        <Container
+        <Box
           component="section"
           aria-label={t.numbers}
-          sx={{ borderTop: 1, borderBottom: 1, borderColor: "divider", py: 3.5 }}
+          sx={{
+            bgcolor: "var(--md-sys-color-surface-container-low)",
+            borderRadius: "var(--md-sys-shape-xl)",
+            border: "1px solid var(--md-sys-color-outline-variant)",
+            px: { xs: 2, md: 3 },
+            py: 3,
+          }}
         >
-          <Stack direction="row" spacing={1.25} sx={{ justifyContent: "center", alignItems: "center", color: "text.secondary" }}>
-            <SchoolIcon sx={{ color: "primary.main", fontSize: 21 }} />
-            <Typography sx={{ fontSize: 13 }}>{t.trusted}</Typography>
-          </Stack>
-          <Grid container sx={{ mt: 2.75 }}>
+          <Typography variant="bodyMedium" sx={{ textAlign: "center", color: "var(--md-sys-color-on-surface-variant)" }}>
+            {t.trusted}
+          </Typography>
+          <Grid container sx={{ mt: 2 }}>
             {statValues.map((value, index) => (
-              <Grid
-                key={value}
-                size={{ xs: 6, md: 3 }}
-                sx={{
-                  textAlign: "center",
-                  borderRight: { md: index === 3 ? 0 : 1 },
-                  borderColor: "divider",
-                  py: 1,
-                }}
-              >
-                <Typography sx={{ fontSize: { xs: 30, md: 34 }, color: "primary.main", fontWeight: 900 }}>{value}</Typography>
-                <Typography sx={{ fontSize: 12, color: "text.secondary" }}>{t.stats[index]}</Typography>
+              <Grid key={value} size={{ xs: 6, md: 3 }} sx={{ textAlign: "center", py: 1 }}>
+                <Typography variant="headlineMedium" sx={{ color: "var(--md-sys-color-primary)" }}>
+                  {value}
+                </Typography>
+                <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+                  {t.stats[index]}
+                </Typography>
               </Grid>
             ))}
           </Grid>
-        </Container>
+        </Box>
 
-        <Container component="section" id="features" sx={{ py: { xs: 6.5, md: 10 } }}>
-          <Box sx={{ textAlign: "center" }}>
-            <Typography sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.65 }}>{t.featureLabel}</Typography>
-            <Typography component="h2" sx={{ mt: 1.75, fontSize: { xs: 27, md: 35 } }}>
-              {t.featureTitle}
-              <br />
-              {t.featureTitle2}
-            </Typography>
-            <Typography sx={{ color: "text.secondary", mt: 2, maxWidth: 560, mx: "auto" }}>{t.featureIntro}</Typography>
-          </Box>
-          <Grid container spacing={2} sx={{ mt: 4.5 }}>
-            {t.features.map(([title, text], index) => {
-              const Icon = featureIcons[index] ?? MenuBookIcon;
-              const tones = [
-                { bg: "sage.main", color: "primary.main" },
-                { bg: "warm.main", color: "warm.contrastText" },
-                { bg: "sky.main", color: "sky.contrastText" },
-                { bg: "lilac.main", color: "lilac.contrastText" },
-              ] as const;
-              return (
-                <Grid key={title} size={{ xs: 12, sm: 6, md: 3 }}>
-                  <Card component="article" sx={{ height: "100%", p: 2, position: "relative" }}>
-                    <Box
-                      sx={{
-                        width: 49,
-                        height: 49,
-                        borderRadius: 1.5,
-                        display: "grid",
-                        placeItems: "center",
-                        mb: 2.5,
-                        bgcolor: tones[index].bg,
-                        color: tones[index].color,
-                      }}
-                    >
-                      <Icon />
-                    </Box>
-                    <Typography component="h3" sx={{ fontSize: 16, mb: 1.25, maxWidth: 180 }}>
-                      {title}
-                    </Typography>
-                    <Typography sx={{ fontSize: 13, lineHeight: 1.85, color: "text.secondary" }}>{text}</Typography>
-                    <Typography sx={{ position: "absolute", right: 22, top: 25, fontSize: 12, color: "divider", fontWeight: 800 }}>
-                      0{index + 1}
-                    </Typography>
-                  </Card>
-                </Grid>
-              );
-            })}
-          </Grid>
-        </Container>
-
-        <Container
-          component="section"
-          id="complementary-exams"
-          sx={{ pb: { xs: 6.5, md: 9 } }}
-        >
-          <Box sx={{ textAlign: "center" }}>
-            <Typography sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.65 }}>
-              {t.complementaryExamsLabel}
-            </Typography>
-            <Typography component="h2" sx={{ mt: 1.75, fontSize: { xs: 27, md: 35 } }}>
-              {t.complementaryExamsTitle}
-            </Typography>
-            <Typography sx={{ color: "text.secondary", mt: 2, maxWidth: 560, mx: "auto" }}>
-              {t.complementaryExamsIntro}
-            </Typography>
-          </Box>
-          <Grid container spacing={2} sx={{ mt: 3.5 }}>
-            {complementaryExams.map((article) => (
-              <ArticleCard
-                key={article.slug}
-                article={article}
-                lang={lang}
-                read={t.read}
-                minutes={t.minutes}
-                columns={3}
-              />
+        <Box component="section" id="features" sx={{ py: { xs: 6, md: 8 } }}>
+          <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+            {t.featureLabel}
+          </Typography>
+          <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
+            {t.featureTitle} {t.featureTitle2}
+          </Typography>
+          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1.5, maxWidth: 640 }}>
+            {t.featureIntro}
+          </Typography>
+          <Grid container spacing={2} sx={{ mt: 3 }}>
+            {t.features.map(([title, text], index) => (
+              <Grid key={title} size={{ xs: 12, sm: 6, lg: 3 }}>
+                <Card
+                  component="article"
+                  sx={{
+                    height: "100%",
+                    p: 2.5,
+                    bgcolor: "var(--md-sys-color-surface-container-lowest)",
+                  }}
+                >
+                  <Box
+                    sx={{
+                      width: 48,
+                      height: 48,
+                      borderRadius: "var(--md-sys-shape-md)",
+                      display: "grid",
+                      placeItems: "center",
+                      mb: 2,
+                      bgcolor: "var(--md-sys-color-primary-container)",
+                      color: "var(--md-sys-color-on-primary-container)",
+                    }}
+                  >
+                    <MaterialSymbol name={featureIcons[index] ?? "menu_book"} />
+                  </Box>
+                  <Typography component="h3" variant="titleMedium">
+                    {title}
+                  </Typography>
+                  <Typography variant="bodyMedium" sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}>
+                    {text}
+                  </Typography>
+                </Card>
+              </Grid>
             ))}
           </Grid>
-        </Container>
+        </Box>
 
-        <Box component="section" id="resources" sx={{ bgcolor: "secondary.main", py: { xs: 5.5, md: 8 }, borderTop: 1, borderBottom: 1, borderColor: "divider" }}>
-          <Container>
-            <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>
-              <Box>
-                <Typography sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.65 }}>{t.resourcesLabel}</Typography>
-                <Typography component="h2" sx={{ mt: 1.5, fontSize: { xs: 27, md: 32 } }}>
-                  {t.resourcesTitle}
-                </Typography>
-                <Typography sx={{ color: "text.secondary", mt: 1.25 }}>{t.resourcesIntro}</Typography>
-              </Box>
-              <Box sx={{ display: { xs: "none", md: "flex" }, color: "primary.main", transform: "rotate(-9deg)", gap: 0.75 }}>
-                <MenuBookIcon sx={{ fontSize: 45 }} />
-                <AutoAwesomeIcon />
-              </Box>
-            </Stack>
-            <Suspense fallback={<Box sx={{ height: 48, mt: 3.5, mb: 3.5 }} />}>
-              <ResourceFilters lang={lang} activeCategory={category} />
-            </Suspense>
-            <Grid container spacing={2.5}>
+        <Box component="section" id="complementary-exams" sx={{ pb: { xs: 6, md: 8 } }}>
+          <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+            {t.complementaryExamsLabel}
+          </Typography>
+          <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
+            {t.complementaryExamsTitle}
+          </Typography>
+          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1.5, maxWidth: 640 }}>
+            {t.complementaryExamsIntro}
+          </Typography>
+          <Grid container spacing={2} sx={{ mt: 3 }}>
+            {complementaryExams.map((article) => (
+              <Grid key={article.slug} size={{ xs: 12, md: 4 }}>
+                <ArticleCard article={article} lang={lang} read={t.read} minutes={t.minutes} />
+              </Grid>
+            ))}
+          </Grid>
+        </Box>
+
+        <Box
+          component="section"
+          id="resources"
+          sx={{
+            bgcolor: "var(--md-sys-color-surface-container)",
+            borderRadius: "var(--md-sys-shape-xl)",
+            px: { xs: 2, md: 3 },
+            py: { xs: 4, md: 5 },
+          }}
+        >
+          <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+            {t.resourcesLabel}
+          </Typography>
+          <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
+            {t.resourcesTitle}
+          </Typography>
+          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1 }}>
+            {t.resourcesIntro}
+          </Typography>
+          <Suspense fallback={<Box sx={{ height: 48, mt: 3, mb: 3 }} />}>
+            <ResourceFilters lang={lang} activeCategory={category} />
+          </Suspense>
+          {displayed.length ? (
+            <Grid container spacing={2}>
               {displayed.map((article) => (
-                <ArticleCard
-                  key={article.slug}
-                  article={article}
-                  lang={lang}
-                  read={t.read}
-                  minutes={t.minutes}
-                />
+                <Grid key={article.slug} size={{ xs: 12, md: 6, lg: 4 }}>
+                  <ArticleCard article={article} lang={lang} read={t.read} minutes={t.minutes} />
+                </Grid>
               ))}
             </Grid>
-          </Container>
+          ) : (
+            <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+              {t.searchEmpty}
+            </Typography>
+          )}
         </Box>
 
         <FaqSection lang={lang} />
 
-        <Container
+        <Box
           component="section"
           id="about"
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", md: "170px 1fr" },
-            maxWidth: 850,
-            gap: { xs: 3.5, md: 6 },
-            py: { xs: 6, md: 8 },
+            gridTemplateColumns: { xs: "1fr", md: "96px 1fr" },
+            gap: 3,
+            py: { xs: 4, md: 6 },
             alignItems: "center",
           }}
         >
           <Box
             sx={{
-              width: { xs: 93, md: 150 },
-              height: { xs: 93, md: 150 },
-              bgcolor: "sage.main",
-              color: "primary.main",
-              borderRadius: "50%",
+              width: 96,
+              height: 96,
+              borderRadius: "var(--md-sys-shape-full)",
+              bgcolor: "var(--md-sys-color-primary-container)",
+              color: "var(--md-sys-color-on-primary-container)",
               display: "grid",
               placeItems: "center",
-              position: "relative",
             }}
           >
-            <SchoolIcon sx={{ fontSize: { xs: 35, md: 47 } }} />
-            <Box sx={{ position: "absolute", top: 0, right: 2, color: "warm.contrastText", p: 1, borderRadius: "50%", bgcolor: "warm.main" }}>
-              <AutoAwesomeIcon sx={{ fontSize: 18 }} />
-            </Box>
+            <MaterialSymbol name="school" size={40} />
           </Box>
           <Box>
-            <Typography sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.65 }}>{t.aboutLabel}</Typography>
-            <Typography component="h2" sx={{ mt: 1.25, fontSize: { xs: 26, md: 27 } }}>
+            <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+              {t.aboutLabel}
+            </Typography>
+            <Typography component="h2" variant="headlineMedium" sx={{ mt: 1 }}>
               {t.aboutTitle}
             </Typography>
-            <Typography sx={{ fontSize: 14, lineHeight: 1.85, color: "text.secondary", mt: 2 }}>{t.aboutText}</Typography>
-            <Stack direction="row" spacing={1} sx={{ alignItems: "center", color: "primary.main", mt: 2 }}>
-              <Flag />
-              <Typography sx={{ fontSize: 12, fontWeight: 800 }}>{t.made}</Typography>
-            </Stack>
-          </Box>
-        </Container>
-
-        <Container sx={{ pb: 2 }}>
-          <Box
-            component="section"
-            sx={{
-              bgcolor: "primary.main",
-              color: "primary.contrastText",
-              textAlign: "center",
-              borderRadius: 3,
-              px: { xs: 2, md: 4 },
-              py: { xs: 4.5, md: 5.5 },
-              position: "relative",
-              overflow: "hidden",
-            }}
-          >
-            <AutoAwesomeIcon sx={{ position: "absolute", top: 24, left: 24, color: "mint.main" }} />
-            <Typography sx={{ opacity: 0.65, fontSize: 11, fontWeight: 900, letterSpacing: 1.65 }}>EXETATEST</Typography>
-            <Typography component="h2" sx={{ mt: 1.5, fontSize: { xs: 30, md: 38 } }}>
-              {t.ctaTitle}
-              <br />
-              {t.ctaTitle2}
+            <Typography variant="bodyLarge" sx={{ mt: 1.5, color: "var(--md-sys-color-on-surface-variant)" }}>
+              {t.aboutText}
             </Typography>
-            <Typography sx={{ mt: 1.75, opacity: 0.85 }}>{t.ctaText}</Typography>
-            <Box sx={{ display: "flex", justifyContent: "center" }}>
-              <Downloads lang={lang} inverted />
-            </Box>
-            <Stack direction="row" spacing={0.75} sx={{ justifyContent: "center", mt: 1.5, opacity: 0.85 }}>
-              <CheckCircleIcon sx={{ fontSize: 14 }} />
-              <Typography sx={{ fontSize: 12 }}>{t.free}</Typography>
-            </Stack>
+            <Typography variant="labelLarge" sx={{ mt: 2, color: "var(--md-sys-color-primary)" }}>
+              {t.made}
+            </Typography>
           </Box>
-        </Container>
-      </Box>
-      <SiteFooter lang={lang} />
+        </Box>
+
+        <Box
+          component="section"
+          sx={{
+            bgcolor: "var(--md-sys-color-primary)",
+            color: "var(--md-sys-color-on-primary)",
+            borderRadius: "var(--md-sys-shape-xl)",
+            px: { xs: 3, md: 5 },
+            py: { xs: 4, md: 5 },
+            mb: 2,
+          }}
+        >
+          <Typography variant="labelLarge">{SITE_NAME}</Typography>
+          <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
+            {t.ctaTitle} {t.ctaTitle2}
+          </Typography>
+          <Typography variant="bodyLarge" sx={{ mt: 1.5 }}>
+            {t.ctaText}
+          </Typography>
+          <Downloads lang={lang} inverted />
+        </Box>
+      </AppShell>
     </>
   );
 }

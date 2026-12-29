@@ -403,10 +403,18 @@ export function firstSearchParam(value?: string | string[]): string | undefined 
   return Array.isArray(value) ? value[0] : value;
 }
 
-export function filterArticles(category?: string) {
-  return !category || category === "all"
-    ? articles
-    : articles.filter((article) => article.category === category);
+export function filterArticles(category?: string, query?: string) {
+  const normalized = query?.trim().toLowerCase();
+  return articles.filter((article) => {
+    const inCategory = !category || category === "all" || article.category === category;
+    if (!inCategory) return false;
+    if (!normalized) return true;
+    return [article.fr, article.en].some(
+      (content) =>
+        content.title.toLowerCase().includes(normalized) ||
+        content.excerpt.toLowerCase().includes(normalized),
+    );
+  });
 }
 
 export function getArticle(slug: string) {
@@ -535,6 +543,14 @@ export const copy = {
     chooseLanguage: "Choisir la langue",
     numbers: "Exetatest en chiffres",
     resourceCategories: "Catégories de ressources",
+    searchPlaceholder: "Rechercher des ressources, matières et guides",
+    searchLabel: "Rechercher",
+    searchEmpty: "Aucune ressource ne correspond à cette recherche.",
+    themeDark: "Activer le thème sombre",
+    themeLight: "Activer le thème clair",
+    navShort: ["Accueil", "Outils", "Fiches", "FAQ", "À propos"],
+    navRail: ["Accueil", "Outils", "Épreuves", "Fiches", "FAQ", "Infos"],
+    closeMenu: "Fermer le menu",
   },
   en: {
     nav: ["Home", "Features", "Exam topics", "Resources", "FAQ", "About"],
@@ -639,6 +655,14 @@ export const copy = {
     chooseLanguage: "Choose language",
     numbers: "Exetatest in numbers",
     resourceCategories: "Resource categories",
+    searchPlaceholder: "Search resources, subjects and study guides",
+    searchLabel: "Search",
+    searchEmpty: "No resources match this search.",
+    themeDark: "Switch to dark theme",
+    themeLight: "Switch to light theme",
+    navShort: ["Home", "Tools", "Guides", "FAQ", "About"],
+    navRail: ["Home", "Tools", "Exams", "Guides", "FAQ", "About"],
+    closeMenu: "Close menu",
   },
 } as const;
 

@@ -17,7 +17,8 @@ async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams"
   const params = await searchParams;
   const lang = getLanguage(firstSearchParam(params.lang));
   const category = resolveCategory(firstSearchParam(params.category));
-  return <LandingPage lang={lang} category={category} />;
+  const query = firstSearchParam(params.q) ?? "";
+  return <LandingPage lang={lang} category={category} query={query} />;
 }
 
 export default function Home({ searchParams }: PageProps<"/">) {

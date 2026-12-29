@@ -131,13 +131,14 @@ export function DataDeletionRequestForm() {
         ) : null}
 
         <Box>
-          <Typography component="h2" sx={{ fontSize: 22, mb: 2 }}>
+          <Typography component="h2" variant="titleLarge" sx={{ mb: 2 }}>
             Identification
           </Typography>
           <Stack spacing={2}>
             <TextField
               name="accountEmail"
               type="email"
+              variant="outlined"
               label="Adresse email du compte EXETATEST"
               autoComplete="email"
               required
@@ -148,6 +149,7 @@ export function DataDeletionRequestForm() {
             <TextField
               name="email"
               type="email"
+              variant="filled"
               label="Où nous envoyer la confirmation de suppression"
               autoComplete="email"
               required
@@ -160,7 +162,7 @@ export function DataDeletionRequestForm() {
         <FormControl>
           <FormLabel
             id="deletion-request-type"
-            sx={{ color: "text.primary", fontWeight: 700 }}
+            sx={{ color: "var(--md-sys-color-on-surface)" }}
           >
             Type de demande
           </FormLabel>
@@ -194,7 +196,7 @@ export function DataDeletionRequestForm() {
               sx={{ minHeight: 48 }}
             />
           </RadioGroup>
-          <Typography variant="body2" color="text.secondary">
+          <Typography variant="bodyMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
             {requestDescription}
           </Typography>
         </FormControl>
@@ -203,7 +205,7 @@ export function DataDeletionRequestForm() {
           <FormControl component="fieldset">
             <FormLabel
               component="legend"
-              sx={{ color: "text.primary", fontWeight: 700 }}
+              sx={{ color: "var(--md-sys-color-on-surface)" }}
             >
               Choisissez les données à supprimer
             </FormLabel>
@@ -258,6 +260,7 @@ export function DataDeletionRequestForm() {
 
         <TextField
           name="reason"
+          variant="outlined"
           label="Nous aiderez-vous à améliorer EXETATEST ? (optionnel)"
           multiline
           minRows={3}
@@ -266,24 +269,24 @@ export function DataDeletionRequestForm() {
         />
 
         <Alert severity="warning">
-          <Typography component="p" sx={{ fontWeight: 700, mb: 1 }}>
+          <Typography component="p" variant="titleSmall" sx={{ mb: 1 }}>
             Attention :
           </Typography>
-          <ul style={{ margin: 0, paddingLeft: 20 }}>
+          <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
             <li>La suppression des données est définitive et irréversible.</li>
             <li>Les scores et progrès supprimés ne pourront pas être récupérés.</li>
             <li>
               Certaines données anonymisées peuvent être conservées à des fins
               statistiques.
             </li>
-          </ul>
+          </Box>
         </Alert>
 
         <FormControlLabel
           required
           control={<Checkbox name="confirmUnderstanding" required />}
           label={
-            <Typography variant="body2">
+            <Typography variant="bodyMedium">
               Je comprends que cette action est irréversible et je confirme
               vouloir supprimer mes données conformément à la{" "}
               <NextMuiLink href="/privacy-policy">
@@ -295,10 +298,10 @@ export function DataDeletionRequestForm() {
         />
 
         <Box>
-          <Typography component="h2" sx={{ fontSize: 20, mb: 1 }}>
+          <Typography component="h2" variant="titleLarge" sx={{ mb: 1 }}>
             Données concernées dans EXETATEST
           </Typography>
-          <Typography color="text.secondary" sx={{ lineHeight: 1.8 }}>
+          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
             Compte Google (email, nom, photo), profil (pays, région, section),
             scores, progression, série, historique des quiz, révisions, lives et
             données enregistrées hors ligne.
@@ -315,7 +318,7 @@ export function DataDeletionRequestForm() {
           {isSubmitting ? "Envoi en cours…" : "Envoyer ma demande"}
         </Button>
 
-        <Typography color="text.secondary" variant="body2">
+        <Typography variant="bodyMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
           Accusé de réception sous 48h. Traitement sous 7 jours ouvrables.
           Contact :{" "}
           <NextMuiLink href="mailto:exetatest@gmail.com">
