@@ -19,6 +19,7 @@ import MuiLink from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { Downloads } from "@/components/downloads";
+import { FaqSection } from "@/components/faq-section";
 import { NextMuiLink } from "@/components/mui-next";
 import { HtmlLang } from "@/components/html-lang";
 import { JsonLd } from "@/components/json-ld";
@@ -36,8 +37,9 @@ import {
   type Article,
   type Language,
 } from "@/lib/exetatest";
+import { faqJsonLdEntities } from "@/lib/faq";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import type { MobileApplication, WebSite, WithContext } from "schema-dts";
+import type { FAQPage, MobileApplication, WebSite, WithContext } from "schema-dts";
 
 const featureIcons = [ChatBubbleOutlinedIcon, MenuBookIcon, TrendingUpIcon, WifiOffIcon];
 const statValues = ["500+", "7+", "4", "100%"];
@@ -190,11 +192,19 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
     description: seo.description,
   };
 
+  const faqJsonLd: WithContext<FAQPage> = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: lang === "en" ? "en" : "fr-CD",
+    mainEntity: faqJsonLdEntities(lang),
+  };
+
   return (
     <>
       <HtmlLang lang={lang} />
       <JsonLd data={appJsonLd} />
       <JsonLd data={websiteJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <MuiLink
         href="#main"
         sx={{
@@ -439,6 +449,8 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
             </Grid>
           </Container>
         </Box>
+
+        <FaqSection lang={lang} />
 
         <Container
           component="section"

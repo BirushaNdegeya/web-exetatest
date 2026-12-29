@@ -431,7 +431,7 @@ export function withSearch(
 
 export const copy = {
   fr: {
-    nav: ["Accueil", "Fonctionnalités", "Épreuves", "Ressources", "À propos"],
+    nav: ["Accueil", "Fonctionnalités", "Épreuves", "Ressources", "FAQ", "À propos"],
     download: "Télécharger",
     badge: "TON ALLIÉ POUR L’EXAMEN D’ÉTAT",
     headline: "Ton EXETAT.",
@@ -488,6 +488,10 @@ export const copy = {
     read: "Lire l’article",
     minutes: "min de lecture",
     allResources: "Explorer les ressources",
+    faqLabel: "QUESTIONS FRÉQUENTES",
+    faqTitle: "Tout savoir sur l’EXETAT.",
+    faqIntro:
+      "Déroulement, résultats, diplômes et révisions : les réponses aux questions les plus posées sur l’Examen d’État.",
     aboutLabel: "CONÇU POUR TON AVENIR",
     aboutTitle: "Un compagnon de révision, pas une pression de plus.",
     aboutText:
@@ -533,7 +537,7 @@ export const copy = {
     resourceCategories: "Catégories de ressources",
   },
   en: {
-    nav: ["Home", "Features", "Exam topics", "Resources", "About"],
+    nav: ["Home", "Features", "Exam topics", "Resources", "FAQ", "About"],
     download: "Download",
     badge: "YOUR PARTNER FOR THE STATE EXAM",
     headline: "Your EXETAT.",
@@ -588,6 +592,10 @@ export const copy = {
     read: "Read article",
     minutes: "min read",
     allResources: "Explore resources",
+    faqLabel: "FREQUENTLY ASKED QUESTIONS",
+    faqTitle: "Everything to know about EXETAT.",
+    faqIntro:
+      "Procedure, results, diplomas and revision: answers to the most common questions about the State Exam.",
     aboutLabel: "DESIGNED FOR YOUR FUTURE",
     aboutTitle: "A study companion, not another source of pressure.",
     aboutText:
@@ -638,9 +646,9 @@ export const seoCopy = {
   fr: {
     title: "Exetatest — Prépare ton EXETAT en toute confiance",
     description:
-      "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources et informations sur la dissertation EXETAT, les jurys oraux de français et d’anglais et les épreuves complémentaires.",
+      "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources, FAQ EXETAT 2027, dissertation, jurys oraux et épreuves complémentaires.",
     keywords:
-      "EXETAT, préparation EXETAT, Examen d’État RDC, dissertation à l’EXETAT, jury oral de français à l’EXETAT, jury oral de section à l’EXETAT, jury oral d’anglais à l’EXETAT, épreuves complémentaires EXETAT, sciences, cours d’options, culture générale, langues",
+      "EXETAT, préparation EXETAT, Examen d’État RDC, FAQ EXETAT, calendrier EXETAT 2027, dissertation à l’EXETAT, jury oral de français à l’EXETAT, jury oral de section à l’EXETAT, jury oral d’anglais à l’EXETAT, épreuves complémentaires EXETAT, résultats EXETAT, items EXETAT, sciences, cours d’options, culture générale, langues",
     defaultDescription:
       "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources et informations sur la dissertation et les épreuves orales de l’EXETAT.",
     defaultTitle: "Exetatest — Prépare ton EXETAT",
@@ -659,9 +667,9 @@ export const seoCopy = {
   en: {
     title: "Exetatest — Prepare for EXETAT with confidence",
     description:
-      "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources and information on the EXETAT dissertation, French and English oral juries, and additional exams.",
+      "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources, EXETAT 2027 FAQ, dissertation, oral juries and additional exams.",
     keywords:
-      "EXETAT, EXETAT preparation, State Exam DRC, EXETAT dissertation, EXETAT French oral jury, EXETAT section oral jury, EXETAT English oral jury, additional EXETAT exams, sciences, option subjects, general knowledge, languages",
+      "EXETAT, EXETAT preparation, State Exam DRC, EXETAT FAQ, EXETAT 2027 calendar, EXETAT dissertation, EXETAT French oral jury, EXETAT section oral jury, EXETAT English oral jury, additional EXETAT exams, EXETAT results, EXETAT items, sciences, option subjects, general knowledge, languages",
     defaultDescription:
       "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources and information on the EXETAT dissertation and oral exams.",
     defaultTitle: "Exetatest — Prepare for your EXETAT",
@@ -679,4 +687,4 @@ export const seoCopy = {
   },
 } as const;
 
-export const sectionIds = ["home", "features", "complementary-exams", "resources", "about"] as const;
+export const sectionIds = ["home", "features", "complementary-exams", "resources", "faq", "about"] as const;

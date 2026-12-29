@@ -47,7 +47,7 @@ export function SiteHeader({
               component="nav"
               aria-label={t.mainNav}
               direction="row"
-              spacing={3.5}
+              spacing={2.5}
               sx={{ display: { xs: "none", md: "flex" } }}
             >
               {t.nav.map((label, index) => (
