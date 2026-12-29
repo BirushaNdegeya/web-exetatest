@@ -270,6 +270,44 @@ export function LandingPage({ lang, category }: { lang: Language; category: stri
           </Grid>
         </Container>
 
+        <Container
+          component="section"
+          id="complementary-exams"
+          sx={{ pb: { xs: 6.5, md: 9 } }}
+        >
+          <Box sx={{ textAlign: "center" }}>
+            <Typography sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.65 }}>
+              {t.complementaryExamsLabel}
+            </Typography>
+            <Typography component="h2" sx={{ mt: 1.75, fontSize: { xs: 27, md: 35 } }}>
+              {t.complementaryExamsTitle}
+            </Typography>
+            <Typography sx={{ color: "text.secondary", mt: 2, maxWidth: 560, mx: "auto" }}>
+              {t.complementaryExamsIntro}
+            </Typography>
+          </Box>
+          <Grid container spacing={2} sx={{ mt: 3.5 }}>
+            {t.complementaryExams.map(([format, title, description]) => (
+              <Grid key={title} size={{ xs: 12, sm: 6, md: 3 }}>
+                <Card component="article" sx={{ height: "100%", p: 2.5 }}>
+                  <Typography
+                    component="p"
+                    sx={{ color: "primary.main", fontSize: 11, fontWeight: 900, letterSpacing: 1.2 }}
+                  >
+                    {format}
+                  </Typography>
+                  <Typography component="h3" sx={{ fontSize: 16, mt: 1.5, mb: 1.25 }}>
+                    {title}
+                  </Typography>
+                  <Typography sx={{ fontSize: 13, lineHeight: 1.85, color: "text.secondary" }}>
+                    {description}
+                  </Typography>
+                </Card>
+              </Grid>
+            ))}
+          </Grid>
+        </Container>
+
         <Box component="section" id="resources" sx={{ bgcolor: "secondary.main", py: { xs: 5.5, md: 8 }, borderTop: 1, borderBottom: 1, borderColor: "divider" }}>
           <Container>
             <Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center" }}>

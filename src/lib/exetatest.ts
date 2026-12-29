@@ -236,7 +236,7 @@ export function withSearch(
 
 export const copy = {
   fr: {
-    nav: ["Accueil", "Fonctionnalités", "Ressources", "À propos"],
+    nav: ["Accueil", "Fonctionnalités", "Épreuves", "Ressources", "À propos"],
     download: "Télécharger",
     badge: "TON ALLIÉ POUR L’EXAMEN D’ÉTAT",
     headline: "Ton EXETAT.",
@@ -280,6 +280,32 @@ export const copy = {
       [
         "Révise, même sans connexion",
         "Continue à apprendre où que tu sois. Tes révisions ne s’arrêtent pas avec Internet.",
+      ],
+    ],
+    complementaryExamsLabel: "LES ÉPREUVES DE L’EXETAT",
+    complementaryExamsTitle: "Les épreuves complémentaires",
+    complementaryExamsIntro:
+      "En plus des quatre épreuves écrites, les candidats passent aussi ces épreuves spéciales de l’EXETAT.",
+    complementaryExams: [
+      [
+        "Écrit",
+        "Dissertation à l’EXETAT",
+        "Rédaction argumentée sur un sujet de culture générale ou d’actualité.",
+      ],
+      [
+        "Oral",
+        "Jury oral de français à l’EXETAT",
+        "Présentation et défense orale en langue française devant un jury.",
+      ],
+      [
+        "Oral",
+        "Jury oral de section à l’EXETAT",
+        "Épreuve orale portant sur les matières principales de ta section.",
+      ],
+      [
+        "Oral",
+        "Jury oral d’anglais à l’EXETAT",
+        "Expression et compréhension orale en anglais devant un jury.",
       ],
     ],
     resourcesLabel: "UN PEU DE LECTURE, BEAUCOUP DE PROGRÈS",
@@ -334,7 +360,7 @@ export const copy = {
     resourceCategories: "Catégories de ressources",
   },
   en: {
-    nav: ["Home", "Features", "Resources", "About"],
+    nav: ["Home", "Features", "Exam topics", "Resources", "About"],
     download: "Download",
     badge: "YOUR PARTNER FOR THE STATE EXAM",
     headline: "Your EXETAT.",
@@ -377,6 +403,32 @@ export const copy = {
       [
         "Learn, even without a connection",
         "Keep learning wherever you are. Your revision doesn’t stop when the Internet does.",
+      ],
+    ],
+    complementaryExamsLabel: "EXETAT EXAM TOPICS",
+    complementaryExamsTitle: "Additional EXETAT exams",
+    complementaryExamsIntro:
+      "Alongside the four written exams, candidates also take these special EXETAT exams.",
+    complementaryExams: [
+      [
+        "Written",
+        "EXETAT dissertation",
+        "An argumentative essay on a general knowledge or current affairs topic.",
+      ],
+      [
+        "Oral",
+        "EXETAT French oral jury",
+        "An oral presentation and defense in French before a jury.",
+      ],
+      [
+        "Oral",
+        "EXETAT section oral jury",
+        "An oral exam on the main subjects in your section.",
+      ],
+      [
+        "Oral",
+        "EXETAT English oral jury",
+        "English speaking and listening skills assessed before a jury.",
       ],
     ],
     resourcesLabel: "A LITTLE READING, A LOT OF PROGRESS",
@@ -435,10 +487,11 @@ export const seoCopy = {
   fr: {
     title: "Exetatest — Prépare ton EXETAT en toute confiance",
     description:
-      "Prépare l’Examen d’État en RDC avec Exetatest : quiz interactifs, questions d’examens et ressources en sciences, cours d’options, culture générale et langues.",
+      "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources et informations sur la dissertation EXETAT, les jurys oraux de français et d’anglais et les épreuves complémentaires.",
     keywords:
-      "EXETAT, préparation EXETAT, Examen d’État RDC, sciences, cours d’options, culture générale, langues",
-    defaultDescription: "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources et progrès au quotidien.",
+      "EXETAT, préparation EXETAT, Examen d’État RDC, dissertation EXETAT, épreuve dissertation, épreuves complémentaires EXETAT, jury oral français EXETAT, jury oral anglais EXETAT, sciences, cours d’options, culture générale, langues",
+    defaultDescription:
+      "Prépare l’Examen d’État en RDC avec Exetatest : quiz, ressources et informations sur la dissertation et les épreuves orales de l’EXETAT.",
     defaultTitle: "Exetatest — Prépare ton EXETAT",
     resourcesTitle: "Exetatest — Ressources",
     resourcesDescription: "Ressources EXETAT",
@@ -455,11 +508,11 @@ export const seoCopy = {
   en: {
     title: "Exetatest — Prepare for EXETAT with confidence",
     description:
-      "Prepare for the State Exam in the DRC with Exetatest. Interactive quizzes, past exam questions and study resources for sciences, option subjects, general knowledge and languages.",
+      "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources and information on the EXETAT dissertation, French and English oral juries, and additional exams.",
     keywords:
-      "EXETAT, EXETAT preparation, State Exam DRC, sciences, option subjects, general knowledge, languages",
+      "EXETAT, EXETAT preparation, State Exam DRC, EXETAT dissertation, EXETAT essay, EXETAT oral exam, French oral jury, English oral jury, additional EXETAT exams, sciences, option subjects, general knowledge, languages",
     defaultDescription:
-      "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources and daily progress.",
+      "Prepare for the State Exam in the DRC with Exetatest: quizzes, resources and information on the EXETAT dissertation and oral exams.",
     defaultTitle: "Exetatest — Prepare for your EXETAT",
     resourcesTitle: "Exetatest — Resources",
     resourcesDescription: "EXETAT resources",
@@ -475,4 +528,4 @@ export const seoCopy = {
   },
 } as const;
 
-export const sectionIds = ["home", "features", "resources", "about"] as const;
+export const sectionIds = ["home", "features", "complementary-exams", "resources", "about"] as const;
