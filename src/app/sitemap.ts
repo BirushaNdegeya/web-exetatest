@@ -39,6 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.3,
     },
+    {
+      url: `${SITE_URL}/terms-of-service`,
+      lastModified: "2026-12-27",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
     ...articleEntries,
   ];
 }
