@@ -6,5 +6,3 @@ export const navIcons = [
   "help",
   "info",
 ] as const;
-
-export const bottomNavIndexes = [0, 1, 3, 4, 5] as const;

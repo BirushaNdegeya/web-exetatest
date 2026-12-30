@@ -220,10 +220,7 @@
   --md-sys-space-8: 32px;
   --md-sys-touch-target: 48px;
 
-  --md-sys-layout-rail-compact: 80px;
-  --md-sys-layout-drawer: 280px;
   --md-sys-layout-appbar: 64px;
-  --md-sys-layout-navbar: 80px;
 }
 
 html,

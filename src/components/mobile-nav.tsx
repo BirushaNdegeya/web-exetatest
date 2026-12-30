@@ -12,10 +12,18 @@ import { Brand } from "@/components/brand";
 import { MaterialSymbol } from "@/components/material-symbol";
 import { copy, playUrl, sectionIds, withSearch, type Language } from "@/lib/exetatest";
 import { navIcons } from "@/lib/nav";
+import { useActiveSection } from "@/lib/use-active-section";
 
-export function MobileNav({ lang }: { lang: Language }) {
+export function MobileNav({
+  lang,
+  variant = "landing",
+}: {
+  lang: Language;
+  variant?: "landing" | "article" | "document";
+}) {
   const [open, setOpen] = useState(false);
   const t = copy[lang];
+  const active = useActiveSection(variant);
 
   return (
     <Box sx={{ display: { xs: "inline-flex", sm: "none" } }}>
@@ -49,10 +57,18 @@ export function MobileNav({ lang }: { lang: Language }) {
           </IconButton>
         </Stack>
         <Stack component="nav" aria-label={t.mainNav} spacing={0.5}>
-          {t.nav.map((label, index) => (
+          {t.nav.map((label, index) => {
+            const id = sectionIds[index];
+            const selected = active === id;
+            return (
             <MuiLink
               key={label}
-              href={withSearch("/", { lang, hash: sectionIds[index] })}
+              href={
+                variant === "landing"
+                  ? `#${id}`
+                  : withSearch("/", { lang, hash: id })
+              }
+              aria-current={selected ? "page" : undefined}
               onClick={() => setOpen(false)}
               sx={{
                 display: "flex",
@@ -61,13 +77,18 @@ export function MobileNav({ lang }: { lang: Language }) {
                 minHeight: 56,
                 px: 2,
                 borderRadius: "var(--md-sys-shape-full)",
-                color: "var(--md-sys-color-on-surface)",
+                color: selected
+                  ? "var(--md-sys-color-primary)"
+                  : "var(--md-sys-color-on-surface)",
               }}
             >
               <MaterialSymbol name={navIcons[index]} />
-              <Typography variant="labelLarge">{label}</Typography>
+              <Typography variant="labelLarge" sx={{ color: "inherit" }}>
+                {label}
+              </Typography>
             </MuiLink>
-          ))}
+            );
+          })}
           <Button
             href={playUrl}
             target="_blank"

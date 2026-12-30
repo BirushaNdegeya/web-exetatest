@@ -4,11 +4,11 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Toolbar from "@mui/material/Toolbar";
 import { Brand } from "@/components/brand";
+import { HeaderNav } from "@/components/header-nav";
 import { LanguageToggle } from "@/components/language-toggle";
 import { MaterialSymbol } from "@/components/material-symbol";
 import { MobileNav } from "@/components/mobile-nav";
 import { NextMuiLink } from "@/components/mui-next";
-import { SearchBar } from "@/components/search-bar";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { copy, playUrl, withSearch, type Language } from "@/lib/exetatest";
 
@@ -39,7 +39,7 @@ export function SiteHeader({
           gap: { xs: 1, sm: 2 },
         }}
       >
-        <MobileNav lang={lang} />
+        <MobileNav lang={lang} variant={variant} />
         <NextMuiLink
           href={variant === "landing" ? "#home" : withSearch("/", { lang })}
           aria-label="Exetat Test"
@@ -47,18 +47,7 @@ export function SiteHeader({
         >
           <Brand />
         </NextMuiLink>
-        <Box
-          sx={{
-            display: { xs: "none", sm: "flex" },
-            flex: 1,
-            justifyContent: "center",
-            px: 2,
-          }}
-        >
-          <Suspense fallback={<Box sx={{ width: "100%", maxWidth: 720, height: 48 }} />}>
-            <SearchBar lang={lang} />
-          </Suspense>
-        </Box>
+        <HeaderNav lang={lang} variant={variant} />
         <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, sm: 1 }, ml: "auto" }}>
           <Suspense fallback={<Box sx={{ width: 104, height: 40 }} />}>
             <LanguageToggle lang={lang} />
