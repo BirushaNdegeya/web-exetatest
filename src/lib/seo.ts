@@ -52,7 +52,9 @@ export function buildMetadata({
       siteName: SITE_NAME,
       locale: lang === "en" ? "en_US" : "fr_CD",
       type,
-      images: [{ url: ogImage, width: 720, height: 720, alt: imageAlt ?? title }],
+      images: [
+        { url: ogImage, width: 720, height: 720, alt: imageAlt ?? title },
+      ],
     },
     twitter: {
       card: "summary_large_image",

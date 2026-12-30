@@ -196,7 +196,10 @@ export function DataDeletionRequestForm() {
               sx={{ minHeight: 48 }}
             />
           </RadioGroup>
-          <Typography variant="bodyMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+          <Typography
+            variant="bodyMedium"
+            sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+          >
             {requestDescription}
           </Typography>
         </FormControl>
@@ -274,7 +277,9 @@ export function DataDeletionRequestForm() {
           </Typography>
           <Box component="ul" sx={{ m: 0, pl: 2.5 }}>
             <li>La suppression des données est définitive et irréversible.</li>
-            <li>Les scores et progrès supprimés ne pourront pas être récupérés.</li>
+            <li>
+              Les scores et progrès supprimés ne pourront pas être récupérés.
+            </li>
             <li>
               Certaines données anonymisées peuvent être conservées à des fins
               statistiques.
@@ -301,7 +306,10 @@ export function DataDeletionRequestForm() {
           <Typography component="h2" variant="titleLarge" sx={{ mb: 1 }}>
             Données concernées dans EXETATEST
           </Typography>
-          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+          <Typography
+            variant="bodyLarge"
+            sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+          >
             Compte Google (email, nom, photo), profil (pays, région, section),
             scores, progression, série, historique des quiz, révisions, lives et
             données enregistrées hors ligne.
@@ -318,7 +326,10 @@ export function DataDeletionRequestForm() {
           {isSubmitting ? "Envoi en cours…" : "Envoyer ma demande"}
         </Button>
 
-        <Typography variant="bodyMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+        <Typography
+          variant="bodyMedium"
+          sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+        >
           Accusé de réception sous 48h. Traitement sous 7 jours ouvrables.
           Contact :{" "}
           <NextMuiLink href="mailto:exetatest@gmail.com">

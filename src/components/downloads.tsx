@@ -41,7 +41,13 @@ export function Downloads({
           }}
         >
           <PlayIcon />
-          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+            }}
+          >
             <Typography variant="labelSmall">{t.playSmall}</Typography>
             <Typography variant="titleMedium">Google Play</Typography>
           </Box>
@@ -65,7 +71,13 @@ export function Downloads({
           }}
         >
           <MaterialSymbol name="language" />
-          <Box sx={{ display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+            }}
+          >
             <Typography variant="labelSmall">{t.webSmall}</Typography>
             <Typography variant="titleMedium">{t.web}</Typography>
           </Box>

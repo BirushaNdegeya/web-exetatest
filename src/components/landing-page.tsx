@@ -29,7 +29,12 @@ import {
 } from "@/lib/exetatest";
 import { faqJsonLdEntities } from "@/lib/faq";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import type { FAQPage, MobileApplication, WebSite, WithContext } from "schema-dts";
+import type {
+  FAQPage,
+  MobileApplication,
+  WebSite,
+  WithContext,
+} from "schema-dts";
 
 const featureIcons = ["quiz", "menu_book", "trending_up", "wifi_off"];
 const statValues = ["500+", "7+", "4", "100%"];
@@ -61,7 +66,11 @@ function ArticleCard({
         bgcolor: "var(--md-sys-color-surface-container-low)",
       }}
     >
-      <NextMuiLink href={href} aria-label={article[lang].title} sx={{ display: "block", height: 168 }}>
+      <NextMuiLink
+        href={href}
+        aria-label={article[lang].title}
+        sx={{ display: "block", height: 168 }}
+      >
         <Image
           src={article.image}
           alt={article[lang].title}
@@ -70,15 +79,26 @@ function ArticleCard({
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
       </NextMuiLink>
-      <CardContent sx={{ display: "flex", flexDirection: "column", flex: 1, p: 2.5 }}>
-        <Stack direction="row" sx={{ justifyContent: "space-between", mb: 1.5, gap: 1 }}>
+      <CardContent
+        sx={{ display: "flex", flexDirection: "column", flex: 1, p: 2.5 }}
+      >
+        <Stack
+          direction="row"
+          sx={{ justifyContent: "space-between", mb: 1.5, gap: 1 }}
+        >
           <Chip size="small" label={categoryLabel} />
-          <Typography variant="labelMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+          <Typography
+            variant="labelMedium"
+            sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+          >
             {article.minutes} {minutes}
           </Typography>
         </Stack>
         <Typography component="h3" variant="titleMedium">
-          <NextMuiLink href={href} sx={{ color: "var(--md-sys-color-on-surface)" }}>
+          <NextMuiLink
+            href={href}
+            sx={{ color: "var(--md-sys-color-on-surface)" }}
+          >
             {article[lang].title}
           </NextMuiLink>
         </Typography>
@@ -182,40 +202,69 @@ export function LandingPage({
               variant="displaySmall"
               sx={{
                 mt: 2.5,
-                fontSize: { xs: "var(--md-sys-typescale-display-small-size)", md: "var(--md-sys-typescale-display-large-size)" },
-                lineHeight: { xs: "var(--md-sys-typescale-display-small-line)", md: "var(--md-sys-typescale-display-large-line)" },
+                fontSize: {
+                  xs: "var(--md-sys-typescale-display-small-size)",
+                  md: "var(--md-sys-typescale-display-large-size)",
+                },
+                lineHeight: {
+                  xs: "var(--md-sys-typescale-display-small-line)",
+                  md: "var(--md-sys-typescale-display-large-line)",
+                },
               }}
             >
               {t.headline}{" "}
-              <Box component="span" sx={{ color: "var(--md-sys-color-primary)" }}>
+              <Box
+                component="span"
+                sx={{ color: "var(--md-sys-color-primary)" }}
+              >
                 {t.headline2}
               </Box>
             </Typography>
-            <Typography variant="headlineSmall" sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}>
+            <Typography
+              variant="headlineSmall"
+              sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}
+            >
               {t.headline3}
             </Typography>
             <Typography
               variant="bodyLarge"
-              sx={{ color: "var(--md-sys-color-on-surface-variant)", maxWidth: 520, mt: 2.5 }}
+              sx={{
+                color: "var(--md-sys-color-on-surface-variant)",
+                maxWidth: 520,
+                mt: 2.5,
+              }}
             >
               {t.intro}
             </Typography>
             <Downloads lang={lang} />
             <Stack direction="row" spacing={2} sx={{ mt: 2, flexWrap: "wrap" }}>
-              <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+              <Stack
+                direction="row"
+                spacing={0.75}
+                sx={{ alignItems: "center" }}
+              >
                 <Box sx={{ color: "var(--md-sys-color-primary)" }}>
                   <MaterialSymbol name="check_circle" size={18} />
                 </Box>
                 <Typography variant="bodySmall">{t.free}</Typography>
               </Stack>
-              <Stack direction="row" spacing={0.75} sx={{ alignItems: "center" }}>
+              <Stack
+                direction="row"
+                spacing={0.75}
+                sx={{ alignItems: "center" }}
+              >
                 <Box sx={{ color: "var(--md-sys-color-primary)" }}>
                   <MaterialSymbol name="wifi_off" size={18} />
                 </Box>
                 <Typography variant="bodySmall">{t.offline}</Typography>
               </Stack>
             </Stack>
-            <Button href="#features" variant="text" endIcon={<MaterialSymbol name="arrow_forward" size={18} />} sx={{ mt: 2 }}>
+            <Button
+              href="#features"
+              variant="text"
+              endIcon={<MaterialSymbol name="arrow_forward" size={18} />}
+              sx={{ mt: 2 }}
+            >
               {t.learn}
             </Button>
           </Box>
@@ -233,16 +282,32 @@ export function LandingPage({
             py: 3,
           }}
         >
-          <Typography variant="bodyMedium" sx={{ textAlign: "center", color: "var(--md-sys-color-on-surface-variant)" }}>
+          <Typography
+            variant="bodyMedium"
+            sx={{
+              textAlign: "center",
+              color: "var(--md-sys-color-on-surface-variant)",
+            }}
+          >
             {t.trusted}
           </Typography>
           <Grid container sx={{ mt: 2 }}>
             {statValues.map((value, index) => (
-              <Grid key={value} size={{ xs: 6, md: 3 }} sx={{ textAlign: "center", py: 1 }}>
-                <Typography variant="headlineMedium" sx={{ color: "var(--md-sys-color-primary)" }}>
+              <Grid
+                key={value}
+                size={{ xs: 6, md: 3 }}
+                sx={{ textAlign: "center", py: 1 }}
+              >
+                <Typography
+                  variant="headlineMedium"
+                  sx={{ color: "var(--md-sys-color-primary)" }}
+                >
                   {value}
                 </Typography>
-                <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+                <Typography
+                  variant="bodySmall"
+                  sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+                >
                   {t.stats[index]}
                 </Typography>
               </Grid>
@@ -251,13 +316,23 @@ export function LandingPage({
         </Box>
 
         <Box component="section" id="features" sx={{ py: { xs: 6, md: 8 } }}>
-          <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+          <Typography
+            variant="labelLarge"
+            sx={{ color: "var(--md-sys-color-primary)" }}
+          >
             {t.featureLabel}
           </Typography>
           <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
             {t.featureTitle} {t.featureTitle2}
           </Typography>
-          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1.5, maxWidth: 640 }}>
+          <Typography
+            variant="bodyLarge"
+            sx={{
+              color: "var(--md-sys-color-on-surface-variant)",
+              mt: 1.5,
+              maxWidth: 640,
+            }}
+          >
             {t.featureIntro}
           </Typography>
           <Grid container spacing={2} sx={{ mt: 3 }}>
@@ -288,7 +363,13 @@ export function LandingPage({
                   <Typography component="h3" variant="titleMedium">
                     {title}
                   </Typography>
-                  <Typography variant="bodyMedium" sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}>
+                  <Typography
+                    variant="bodyMedium"
+                    sx={{
+                      mt: 1,
+                      color: "var(--md-sys-color-on-surface-variant)",
+                    }}
+                  >
                     {text}
                   </Typography>
                 </Card>
@@ -297,20 +378,39 @@ export function LandingPage({
           </Grid>
         </Box>
 
-        <Box component="section" id="complementary-exams" sx={{ pb: { xs: 6, md: 8 } }}>
-          <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+        <Box
+          component="section"
+          id="complementary-exams"
+          sx={{ pb: { xs: 6, md: 8 } }}
+        >
+          <Typography
+            variant="labelLarge"
+            sx={{ color: "var(--md-sys-color-primary)" }}
+          >
             {t.complementaryExamsLabel}
           </Typography>
           <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
             {t.complementaryExamsTitle}
           </Typography>
-          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1.5, maxWidth: 640 }}>
+          <Typography
+            variant="bodyLarge"
+            sx={{
+              color: "var(--md-sys-color-on-surface-variant)",
+              mt: 1.5,
+              maxWidth: 640,
+            }}
+          >
             {t.complementaryExamsIntro}
           </Typography>
           <Grid container spacing={2} sx={{ mt: 3 }}>
             {complementaryExams.map((article) => (
               <Grid key={article.slug} size={{ xs: 12, md: 4 }}>
-                <ArticleCard article={article} lang={lang} read={t.read} minutes={t.minutes} />
+                <ArticleCard
+                  article={article}
+                  lang={lang}
+                  read={t.read}
+                  minutes={t.minutes}
+                />
               </Grid>
             ))}
           </Grid>
@@ -326,13 +426,19 @@ export function LandingPage({
             py: { xs: 4, md: 5 },
           }}
         >
-          <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+          <Typography
+            variant="labelLarge"
+            sx={{ color: "var(--md-sys-color-primary)" }}
+          >
             {t.resourcesLabel}
           </Typography>
           <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
             {t.resourcesTitle}
           </Typography>
-          <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1 }}>
+          <Typography
+            variant="bodyLarge"
+            sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1 }}
+          >
             {t.resourcesIntro}
           </Typography>
           <Suspense fallback={<Box sx={{ height: 48, mt: 3, mb: 3 }} />}>
@@ -342,12 +448,20 @@ export function LandingPage({
             <Grid container spacing={2}>
               {displayed.map((article) => (
                 <Grid key={article.slug} size={{ xs: 12, md: 6, lg: 4 }}>
-                  <ArticleCard article={article} lang={lang} read={t.read} minutes={t.minutes} />
+                  <ArticleCard
+                    article={article}
+                    lang={lang}
+                    read={t.read}
+                    minutes={t.minutes}
+                  />
                 </Grid>
               ))}
             </Grid>
           ) : (
-            <Typography variant="bodyLarge" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+            <Typography
+              variant="bodyLarge"
+              sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+            >
               {t.searchEmpty}
             </Typography>
           )}
@@ -380,16 +494,25 @@ export function LandingPage({
             <MaterialSymbol name="school" size={40} />
           </Box>
           <Box>
-            <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+            <Typography
+              variant="labelLarge"
+              sx={{ color: "var(--md-sys-color-primary)" }}
+            >
               {t.aboutLabel}
             </Typography>
             <Typography component="h2" variant="headlineMedium" sx={{ mt: 1 }}>
               {t.aboutTitle}
             </Typography>
-            <Typography variant="bodyLarge" sx={{ mt: 1.5, color: "var(--md-sys-color-on-surface-variant)" }}>
+            <Typography
+              variant="bodyLarge"
+              sx={{ mt: 1.5, color: "var(--md-sys-color-on-surface-variant)" }}
+            >
               {t.aboutText}
             </Typography>
-            <Typography variant="labelLarge" sx={{ mt: 2, color: "var(--md-sys-color-primary)" }}>
+            <Typography
+              variant="labelLarge"
+              sx={{ mt: 2, color: "var(--md-sys-color-primary)" }}
+            >
               {t.made}
             </Typography>
           </Box>

@@ -20,8 +20,13 @@ export function SiteFooter({
   if (compact) {
     return (
       <Box component="footer" sx={{ px: { xs: 2, sm: 3, lg: 4 }, pb: 3 }}>
-        <Divider sx={{ mb: 2, borderColor: "var(--md-sys-color-outline-variant)" }} />
-        <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+        <Divider
+          sx={{ mb: 2, borderColor: "var(--md-sys-color-outline-variant)" }}
+        />
+        <Typography
+          variant="bodySmall"
+          sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+        >
           © 2026 Exetatest. {t.rights}
         </Typography>
       </Box>
@@ -41,12 +46,20 @@ export function SiteFooter({
     >
       <Grid container spacing={4} sx={{ pb: 3 }}>
         <Grid size={{ xs: 12, md: 4 }}>
-          <MuiLink href="#home" aria-label="Exetat Test" sx={{ color: "inherit" }}>
+          <MuiLink
+            href="#home"
+            aria-label="Exetat Test"
+            sx={{ color: "inherit" }}
+          >
             <Brand />
           </MuiLink>
           <Typography
             variant="bodyMedium"
-            sx={{ mt: 2, color: "var(--md-sys-color-on-surface-variant)", maxWidth: 280 }}
+            sx={{
+              mt: 2,
+              color: "var(--md-sys-color-on-surface-variant)",
+              maxWidth: 280,
+            }}
           >
             {t.footerText}
           </Typography>
@@ -72,13 +85,22 @@ export function SiteFooter({
             {t.legal}
           </Typography>
           <Stack spacing={1.25}>
-            <MuiLink href="/privacy-policy" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+            <MuiLink
+              href="/privacy-policy"
+              sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+            >
               <Typography variant="bodyMedium">{t.privacy}</Typography>
             </MuiLink>
-            <MuiLink href="/terms-of-service" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+            <MuiLink
+              href="/terms-of-service"
+              sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+            >
               <Typography variant="bodyMedium">{t.terms}</Typography>
             </MuiLink>
-            <MuiLink href="/delete-data-request" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+            <MuiLink
+              href="/delete-data-request"
+              sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+            >
               <Typography variant="bodyMedium">{t.delete}</Typography>
             </MuiLink>
           </Stack>
@@ -109,10 +131,16 @@ export function SiteFooter({
         spacing={1.5}
         sx={{ justifyContent: "space-between", pt: 2 }}
       >
-        <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+        <Typography
+          variant="bodySmall"
+          sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+        >
           © 2026 Exetatest. {t.rights}
         </Typography>
-        <Typography variant="bodySmall" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+        <Typography
+          variant="bodySmall"
+          sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+        >
           {t.footerNote}
         </Typography>
       </Stack>

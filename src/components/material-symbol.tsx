@@ -14,7 +14,11 @@ export function MaterialSymbol({
   return (
     <Box
       component="span"
-      className={filled ? "material-symbols-outlined filled" : "material-symbols-outlined"}
+      className={
+        filled
+          ? "material-symbols-outlined filled"
+          : "material-symbols-outlined"
+      }
       aria-hidden={label ? undefined : "true"}
       aria-label={label}
       role={label ? undefined : "presentation"}

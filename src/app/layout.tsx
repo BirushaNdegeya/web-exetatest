@@ -31,7 +31,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="fr" className={googleSans.variable} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         {/* Material Symbols is an icon font; next/font does not ship this family. */}
         {/* eslint-disable-next-line @next/next/no-page-custom-font */}
         <link

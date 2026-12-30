@@ -10,7 +10,13 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { Brand } from "@/components/brand";
 import { MaterialSymbol } from "@/components/material-symbol";
-import { copy, playUrl, sectionIds, withSearch, type Language } from "@/lib/exetatest";
+import {
+  copy,
+  playUrl,
+  sectionIds,
+  withSearch,
+  type Language,
+} from "@/lib/exetatest";
 import { navIcons } from "@/lib/nav";
 import { useActiveSection } from "@/lib/use-active-section";
 
@@ -50,7 +56,10 @@ export function MobileNav({
           },
         }}
       >
-        <Stack direction="row" sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}>
+        <Stack
+          direction="row"
+          sx={{ alignItems: "center", justifyContent: "space-between", mb: 2 }}
+        >
           <Brand />
           <IconButton aria-label={t.closeMenu} onClick={() => setOpen(false)}>
             <MaterialSymbol name="close" />
@@ -61,32 +70,32 @@ export function MobileNav({
             const id = sectionIds[index];
             const selected = active === id;
             return (
-            <MuiLink
-              key={label}
-              href={
-                variant === "landing"
-                  ? `#${id}`
-                  : withSearch("/", { lang, hash: id })
-              }
-              aria-current={selected ? "page" : undefined}
-              onClick={() => setOpen(false)}
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: 1.5,
-                minHeight: 56,
-                px: 2,
-                borderRadius: "var(--md-sys-shape-full)",
-                color: selected
-                  ? "var(--md-sys-color-primary)"
-                  : "var(--md-sys-color-on-surface)",
-              }}
-            >
-              <MaterialSymbol name={navIcons[index]} />
-              <Typography variant="labelLarge" sx={{ color: "inherit" }}>
-                {label}
-              </Typography>
-            </MuiLink>
+              <MuiLink
+                key={label}
+                href={
+                  variant === "landing"
+                    ? `#${id}`
+                    : withSearch("/", { lang, hash: id })
+                }
+                aria-current={selected ? "page" : undefined}
+                onClick={() => setOpen(false)}
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 1.5,
+                  minHeight: 56,
+                  px: 2,
+                  borderRadius: "var(--md-sys-shape-full)",
+                  color: selected
+                    ? "var(--md-sys-color-primary)"
+                    : "var(--md-sys-color-on-surface)",
+                }}
+              >
+                <MaterialSymbol name={navIcons[index]} />
+                <Typography variant="labelLarge" sx={{ color: "inherit" }}>
+                  {label}
+                </Typography>
+              </MuiLink>
             );
           })}
           <Button

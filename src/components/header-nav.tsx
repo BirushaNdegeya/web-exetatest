@@ -32,7 +32,9 @@ export function HeaderNav({
       {t.nav.map((label, index) => {
         const id = sectionIds[index];
         const href =
-          variant === "landing" ? `#${id}` : withSearch("/", { lang, hash: id });
+          variant === "landing"
+            ? `#${id}`
+            : withSearch("/", { lang, hash: id });
         const selected = active === id;
         const LinkComponent = variant === "landing" ? MuiLink : NextMuiLink;
 

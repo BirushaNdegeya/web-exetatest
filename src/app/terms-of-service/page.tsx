@@ -16,7 +16,10 @@ export default function TermsOfServicePage() {
       title="Conditions d’utilisation"
       updated="Dernière mise à jour : 27 décembre 2026"
     >
-      <Typography variant="bodyLarge" sx={{ mt: 1.5, color: "var(--md-sys-color-on-surface-variant)" }}>
+      <Typography
+        variant="bodyLarge"
+        sx={{ mt: 1.5, color: "var(--md-sys-color-on-surface-variant)" }}
+      >
         Cette page est publique : https://www.exetatest.live/terms-of-service
       </Typography>
 
@@ -32,8 +35,8 @@ export default function TermsOfServicePage() {
       <DocumentSection title="2. Service proposé">
         <Stack spacing={2}>
           <Typography variant="bodyLarge" sx={{ color: "inherit" }}>
-            EXETATEST propose des items d’examen, des cours, des exercices,
-            des révisions, un suivi de progression et de série, ainsi que des
+            EXETATEST propose des items d’examen, des cours, des exercices, des
+            révisions, un suivi de progression et de série, ainsi que des
             parties en live. Une partie du contenu peut être consultée hors
             ligne après téléchargement.
           </Typography>
@@ -52,10 +55,10 @@ export default function TermsOfServicePage() {
             partie de votre progression reste sur l’appareil.
           </Typography>
           <Typography variant="bodyLarge" sx={{ color: "inherit" }}>
-            La connexion avec Google permet de sauvegarder et synchroniser
-            votre compte, votre profil (pays, région, section), vos scores et
-            votre historique. Vous êtes responsable de l’usage de votre compte
-            Google associé à EXETATEST.
+            La connexion avec Google permet de sauvegarder et synchroniser votre
+            compte, votre profil (pays, région, section), vos scores et votre
+            historique. Vous êtes responsable de l’usage de votre compte Google
+            associé à EXETATEST.
           </Typography>
         </Stack>
       </DocumentSection>
@@ -69,8 +72,8 @@ export default function TermsOfServicePage() {
             contenus de façon abusive.
           </Typography>
           <Typography variant="bodyLarge" sx={{ color: "inherit" }}>
-            Les pseudos et interactions en live doivent rester respectueux.
-            Nous pouvons suspendre l’accès en cas d’abus.
+            Les pseudos et interactions en live doivent rester respectueux. Nous
+            pouvons suspendre l’accès en cas d’abus.
           </Typography>
         </Stack>
       </DocumentSection>
@@ -86,8 +89,8 @@ export default function TermsOfServicePage() {
             .
           </Typography>
           <Typography variant="bodyLarge" sx={{ color: "inherit" }}>
-            Les contenus EXETATEST restent la propriété de leurs auteurs ou
-            de l’équipe EXETATEST. Vous pouvez les consulter pour un usage
+            Les contenus EXETATEST restent la propriété de leurs auteurs ou de
+            l’équipe EXETATEST. Vous pouvez les consulter pour un usage
             personnel d’apprentissage.
           </Typography>
         </Stack>
@@ -95,17 +98,17 @@ export default function TermsOfServicePage() {
 
       <DocumentSection title="6. Disponibilité">
         <Typography variant="bodyLarge" sx={{ color: "inherit" }}>
-          Nous cherchons à maintenir le service disponible, y compris hors
-          ligne pour les contenus déjà téléchargés. Des interruptions peuvent
-          survenir pour maintenance, mise à jour ou problème réseau.
+          Nous cherchons à maintenir le service disponible, y compris hors ligne
+          pour les contenus déjà téléchargés. Des interruptions peuvent survenir
+          pour maintenance, mise à jour ou problème réseau.
         </Typography>
       </DocumentSection>
 
       <DocumentSection title="7. Données personnelles">
         <Typography variant="bodyLarge" sx={{ color: "inherit" }}>
           Le traitement de vos données est décrit dans la politique de
-          confidentialité. Vous pouvez demander la suppression de votre
-          compte et de vos données depuis le formulaire public.
+          confidentialité. Vous pouvez demander la suppression de votre compte
+          et de vos données depuis le formulaire public.
         </Typography>
         <Stack spacing={1} sx={{ mt: 1.5 }}>
           <NextMuiLink href="/privacy-policy">
@@ -128,10 +131,10 @@ export default function TermsOfServicePage() {
 
       <DocumentSection title="9. Droit applicable">
         <Typography variant="bodyLarge" sx={{ color: "inherit" }}>
-          Ces conditions sont régies par le droit de la République
-          Démocratique du Congo, y compris la loi congolaise sur le numérique,
-          et, le cas échéant, par les règles applicables en matière de
-          protection des données.
+          Ces conditions sont régies par le droit de la République Démocratique
+          du Congo, y compris la loi congolaise sur le numérique, et, le cas
+          échéant, par les règles applicables en matière de protection des
+          données.
         </Typography>
       </DocumentSection>
 

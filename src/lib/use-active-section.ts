@@ -18,9 +18,9 @@ function currentLandingSection() {
 }
 
 export function useActiveSection(variant: NavVariant = "landing") {
-  const [landingActive, setLandingActive] = useState<(typeof sectionIds)[number]>(
-    sectionIds[0],
-  );
+  const [landingActive, setLandingActive] = useState<
+    (typeof sectionIds)[number]
+  >(sectionIds[0]);
 
   useEffect(() => {
     if (variant !== "landing") return;

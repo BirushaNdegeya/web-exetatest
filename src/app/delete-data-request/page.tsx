@@ -13,11 +13,17 @@ export const metadata: Metadata = {
 export default function DeleteDataRequestPage() {
   return (
     <DocumentShell title="Demande de suppression de données">
-      <Typography variant="bodyLarge" sx={{ mt: 2, color: "var(--md-sys-color-on-surface-variant)" }}>
+      <Typography
+        variant="bodyLarge"
+        sx={{ mt: 2, color: "var(--md-sys-color-on-surface-variant)" }}
+      >
         Conformément au RGPD et à la loi congolaise sur le numérique, vous
         pouvez demander la suppression de vos données EXETATEST.
       </Typography>
-      <Typography variant="bodyLarge" sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}>
+      <Typography
+        variant="bodyLarge"
+        sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}
+      >
         Cette page est aussi disponible sur le web :
         {" https://www.exetatest.live/delete-data-request"}
       </Typography>

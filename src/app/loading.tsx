@@ -13,7 +13,10 @@ export default function Loading() {
       }}
     >
       <CircularProgress sx={{ color: "var(--md-sys-color-primary)" }} />
-      <Typography variant="bodyMedium" sx={{ color: "var(--md-sys-color-on-surface-variant)" }}>
+      <Typography
+        variant="bodyMedium"
+        sx={{ color: "var(--md-sys-color-on-surface-variant)" }}
+      >
         Chargement… / Loading…
       </Typography>
     </Box>

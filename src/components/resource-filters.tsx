@@ -6,7 +6,14 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { MaterialSymbol } from "@/components/material-symbol";
 import { categories, copy, type Language } from "@/lib/exetatest";
 
-const icons = ["grid_view", "science", "school", "public", "translate", "assignment"];
+const icons = [
+  "grid_view",
+  "science",
+  "school",
+  "public",
+  "translate",
+  "assignment",
+];
 
 export function ResourceFilters({
   lang,
@@ -44,7 +51,9 @@ export function ResourceFilters({
             clickable
             aria-pressed={active}
             onClick={() => setCategory(category.id)}
-            icon={<MaterialSymbol name={icons[index] ?? "grid_view"} size={18} />}
+            icon={
+              <MaterialSymbol name={icons[index] ?? "grid_view"} size={18} />
+            }
             label={category[lang]}
             variant={active ? "filled" : "outlined"}
             sx={{

@@ -20,7 +20,10 @@ export default function NotFound() {
         <Typography component="h2" variant="headlineSmall" sx={{ mt: 2 }}>
           Page not found
         </Typography>
-        <Typography variant="bodyLarge" sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}>
+        <Typography
+          variant="bodyLarge"
+          sx={{ mt: 1, color: "var(--md-sys-color-on-surface-variant)" }}
+        >
           The page you&apos;re looking for doesn&apos;t exist or has been moved.
         </Typography>
         <NextButton href="/" variant="contained" sx={{ mt: 3 }}>

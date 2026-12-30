@@ -1,8 +1,10 @@
 export type Language = "fr" | "en";
 
-export const playUrl = "https://play.google.com/store/apps/details?id=com.exetatest";
+export const playUrl =
+  "https://play.google.com/store/apps/details?id=com.exetatest";
 export const webUrl = "https://www.exetatest.live";
-export const facebookUrl = "https://www.facebook.com/profile.php?id=61592130943579";
+export const facebookUrl =
+  "https://www.facebook.com/profile.php?id=61592130943579";
 
 export const categories = [
   { id: "all", fr: "Toutes les ressources", en: "All resources" },
@@ -40,7 +42,8 @@ export const articles: Article[] = [
     minutes: 5,
     fr: {
       title: "Mathématiques à l’EXETAT : les notions à maîtriser",
-      excerpt: "Équations, fonctions, géométrie… construis des bases solides et révise avec méthode.",
+      excerpt:
+        "Équations, fonctions, géométrie… construis des bases solides et révise avec méthode.",
       sections: [
         [
           "Commence par les fondamentaux",
@@ -58,7 +61,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "EXETAT mathematics: the concepts to master",
-      excerpt: "Equations, functions, geometry… build strong foundations and study with a clear plan.",
+      excerpt:
+        "Equations, functions, geometry… build strong foundations and study with a clear plan.",
       sections: [
         [
           "Start with the fundamentals",
@@ -82,7 +86,8 @@ export const articles: Article[] = [
     minutes: 6,
     fr: {
       title: "Culture générale : prépare-toi avec les bons réflexes",
-      excerpt: "Histoire, géographie et éducation civique : une méthode simple pour retenir l’essentiel.",
+      excerpt:
+        "Histoire, géographie et éducation civique : une méthode simple pour retenir l’essentiel.",
       sections: [
         [
           "Organise tes connaissances",
@@ -100,7 +105,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "General knowledge: build better study habits",
-      excerpt: "History, geography and civic education: a simple way to remember what matters.",
+      excerpt:
+        "History, geography and civic education: a simple way to remember what matters.",
       sections: [
         [
           "Organise your knowledge",
@@ -124,7 +130,8 @@ export const articles: Article[] = [
     minutes: 4,
     fr: {
       title: "Français & anglais : progresse un peu chaque jour",
-      excerpt: "Enrichis ton vocabulaire, améliore ta grammaire et gagne en aisance à l’écrit comme à l’oral.",
+      excerpt:
+        "Enrichis ton vocabulaire, améliore ta grammaire et gagne en aisance à l’écrit comme à l’oral.",
       sections: [
         [
           "Lis un peu chaque jour",
@@ -142,7 +149,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "French & English: make a little progress every day",
-      excerpt: "Build vocabulary, improve grammar and become more confident in writing and speaking.",
+      excerpt:
+        "Build vocabulary, improve grammar and become more confident in writing and speaking.",
       sections: [
         [
           "Read a little every day",
@@ -170,7 +178,8 @@ export const articles: Article[] = [
     },
     fr: {
       title: "Cours d’options : organise tes révisions par section",
-      excerpt: "Pédagogie, commerciale et gestion, technique : concentre-toi sur les matières de ton option.",
+      excerpt:
+        "Pédagogie, commerciale et gestion, technique : concentre-toi sur les matières de ton option.",
       sections: [
         [
           "Identifie tes priorités",
@@ -188,7 +197,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "Option subjects: organise revision for your section",
-      excerpt: "Education, business and management, technical studies: focus on the subjects for your option.",
+      excerpt:
+        "Education, business and management, technical studies: focus on the subjects for your option.",
       sections: [
         [
           "Identify your priorities",
@@ -217,7 +227,8 @@ export const articles: Article[] = [
     },
     fr: {
       title: "Dissertation à l’EXETAT",
-      excerpt: "Prépare une rédaction argumentée avec une méthode claire, de la compréhension du sujet à la relecture.",
+      excerpt:
+        "Prépare une rédaction argumentée avec une méthode claire, de la compréhension du sujet à la relecture.",
       sections: [
         [
           "Comprends le sujet avant de rédiger",
@@ -235,7 +246,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "EXETAT dissertation",
-      excerpt: "Prepare a well-argued essay with a clear method, from understanding the prompt to proofreading.",
+      excerpt:
+        "Prepare a well-argued essay with a clear method, from understanding the prompt to proofreading.",
       sections: [
         [
           "Understand the prompt before writing",
@@ -259,12 +271,16 @@ export const articles: Article[] = [
     image: "/images/languages.webp",
     minutes: 5,
     keywords: {
-      fr: ["jury oral de français à l’EXETAT", "épreuve orale de français EXETAT"],
+      fr: [
+        "jury oral de français à l’EXETAT",
+        "épreuve orale de français EXETAT",
+      ],
       en: ["EXETAT French oral jury", "EXETAT French oral exam"],
     },
     fr: {
       title: "Jury oral de français à l’EXETAT",
-      excerpt: "Prépare une présentation claire en français et entraîne-toi à répondre avec assurance aux questions du jury.",
+      excerpt:
+        "Prépare une présentation claire en français et entraîne-toi à répondre avec assurance aux questions du jury.",
       sections: [
         [
           "Prépare une présentation structurée",
@@ -282,7 +298,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "EXETAT French oral jury",
-      excerpt: "Prepare a clear presentation in French and practise answering the jury’s questions with confidence.",
+      excerpt:
+        "Prepare a clear presentation in French and practise answering the jury’s questions with confidence.",
       sections: [
         [
           "Prepare a structured presentation",
@@ -306,12 +323,16 @@ export const articles: Article[] = [
     image: "/images/sciences.webp",
     minutes: 5,
     keywords: {
-      fr: ["jury oral de section à l’EXETAT", "épreuve orale de section EXETAT"],
+      fr: [
+        "jury oral de section à l’EXETAT",
+        "épreuve orale de section EXETAT",
+      ],
       en: ["EXETAT section oral jury", "EXETAT section oral exam"],
     },
     fr: {
       title: "Jury oral de section à l’EXETAT",
-      excerpt: "Révise les matières principales de ta section et apprends à expliquer ton raisonnement à l’oral.",
+      excerpt:
+        "Révise les matières principales de ta section et apprends à expliquer ton raisonnement à l’oral.",
       sections: [
         [
           "Révise le programme de ta section",
@@ -329,7 +350,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "EXETAT section oral jury",
-      excerpt: "Review the main subjects in your section and practise explaining your reasoning aloud.",
+      excerpt:
+        "Review the main subjects in your section and practise explaining your reasoning aloud.",
       sections: [
         [
           "Review your section’s syllabus",
@@ -358,7 +380,8 @@ export const articles: Article[] = [
     },
     fr: {
       title: "Jury oral d’anglais à l’EXETAT",
-      excerpt: "Améliore ta compréhension et ton expression orale en anglais avec une pratique régulière et ciblée.",
+      excerpt:
+        "Améliore ta compréhension et ton expression orale en anglais avec une pratique régulière et ciblée.",
       sections: [
         [
           "Pratique un peu chaque jour",
@@ -376,7 +399,8 @@ export const articles: Article[] = [
     },
     en: {
       title: "EXETAT English oral jury",
-      excerpt: "Improve your English listening and speaking with regular, focused practice.",
+      excerpt:
+        "Improve your English listening and speaking with regular, focused practice.",
       sections: [
         [
           "Practise a little every day",
@@ -399,14 +423,17 @@ export function getLanguage(value?: string): Language {
   return value === "en" ? "en" : "fr";
 }
 
-export function firstSearchParam(value?: string | string[]): string | undefined {
+export function firstSearchParam(
+  value?: string | string[],
+): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
 export function filterArticles(category?: string, query?: string) {
   const normalized = query?.trim().toLowerCase();
   return articles.filter((article) => {
-    const inCategory = !category || category === "all" || article.category === category;
+    const inCategory =
+      !category || category === "all" || article.category === category;
     if (!inCategory) return false;
     if (!normalized) return true;
     return [article.fr, article.en].some(
@@ -422,7 +449,9 @@ export function getArticle(slug: string) {
 }
 
 export function resolveCategory(value?: string) {
-  return categories.some((category) => category.id === value) ? (value ?? "all") : "all";
+  return categories.some((category) => category.id === value)
+    ? (value ?? "all")
+    : "all";
 }
 
 export function withSearch(
@@ -439,7 +468,14 @@ export function withSearch(
 
 export const copy = {
   fr: {
-    nav: ["Accueil", "Fonctionnalités", "Épreuves", "Ressources", "FAQ", "À propos"],
+    nav: [
+      "Accueil",
+      "Fonctionnalités",
+      "Épreuves",
+      "Ressources",
+      "FAQ",
+      "À propos",
+    ],
     download: "Télécharger",
     badge: "TON ALLIÉ POUR L’EXAMEN D’ÉTAT",
     headline: "Ton EXETAT.",
@@ -506,8 +542,10 @@ export const copy = {
       "L’Examen d’État est une étape importante. Exetatest accompagne les élèves de la République démocratique du Congo avec une approche simple : apprendre, s’entraîner et progresser. À ton rythme, une question à la fois.",
     ctaTitle: "Ton avenir commence",
     ctaTitle2: "par une première question.",
-    ctaText: "Prêt à faire le prochain pas ? Emporte tes révisions partout avec Exetatest.",
-    footerText: "Une question à la fois, rapproche-toi de ta réussite à l’Examen d’État.",
+    ctaText:
+      "Prêt à faire le prochain pas ? Emporte tes révisions partout avec Exetatest.",
+    footerText:
+      "Une question à la fois, rapproche-toi de ta réussite à l’Examen d’État.",
     navigation: "EXPLORER",
     legal: "INFORMATIONS LÉGALES",
     follow: "RESTONS CONNECTÉS",
@@ -563,7 +601,8 @@ export const copy = {
     featureLabel: "STUDY SMARTER, NOT HARDER",
     featureTitle: "Everything to move forward.",
     featureTitle2: "Nothing to get in your way.",
-    featureIntro: "The right tools to turn revision into progress, one day at a time.",
+    featureIntro:
+      "The right tools to turn revision into progress, one day at a time.",
     features: [
       [
         "Quizzes that make you think",
@@ -588,7 +627,8 @@ export const copy = {
       "Alongside the four written exams, candidates also take these special EXETAT exams.",
     resourcesLabel: "A LITTLE READING, A LOT OF PROGRESS",
     resourcesTitle: "Resources to take you further.",
-    resourcesIntro: "Practical tips and study guides to prepare for every EXETAT subject.",
+    resourcesIntro:
+      "Practical tips and study guides to prepare for every EXETAT subject.",
     read: "Read article",
     minutes: "min read",
     allResources: "Explore resources",
@@ -602,8 +642,10 @@ export const copy = {
       "The State Exam is an important milestone. Exetatest supports students in the Democratic Republic of the Congo with a simple approach: learn, practise and improve. At your own pace, one question at a time.",
     ctaTitle: "Your future starts",
     ctaTitle2: "with the first question.",
-    ctaText: "Ready to take the next step? Bring your revision everywhere with Exetatest.",
-    footerText: "One question at a time, get closer to success in your State Exam.",
+    ctaText:
+      "Ready to take the next step? Bring your revision everywhere with Exetatest.",
+    footerText:
+      "One question at a time, get closer to success in your State Exam.",
     navigation: "EXPLORE",
     legal: "LEGAL INFORMATION",
     follow: "LET’S STAY CONNECTED",
@@ -614,7 +656,8 @@ export const copy = {
     footerNote: "Made with passion for students in the DRC.",
     preview: "App preview",
     previewHome: "Exetat Test home screen: streaks and daily goal",
-    previewItems: "Exetat Test items screen: categories and EXETAT 2025 courses",
+    previewItems:
+      "Exetat Test items screen: categories and EXETAT 2025 courses",
     previewNote: "Screenshots of the app",
     menu: "Open menu",
     back: "Back to resources",
@@ -648,11 +691,13 @@ export const seoCopy = {
     resourcesDescription: "Ressources EXETAT",
     notFoundTitle: "Page introuvable",
     notFoundHeading: "Page not found",
-    notFoundBody: "The page you're looking for doesn't exist or has been moved.",
+    notFoundBody:
+      "The page you're looking for doesn't exist or has been moved.",
     resourceNotFound: "Ressource introuvable / Resource not found",
     home: "Accueil / Home",
     errorTitle: "This page didn't load",
-    errorBody: "Something went wrong on our end. You can try refreshing or head back home.",
+    errorBody:
+      "Something went wrong on our end. You can try refreshing or head back home.",
     tryAgain: "Try again",
     goHome: "Go home",
   },
@@ -669,14 +714,23 @@ export const seoCopy = {
     resourcesDescription: "EXETAT resources",
     notFoundTitle: "Page not found",
     notFoundHeading: "Page not found",
-    notFoundBody: "The page you're looking for doesn't exist or has been moved.",
+    notFoundBody:
+      "The page you're looking for doesn't exist or has been moved.",
     resourceNotFound: "Ressource introuvable / Resource not found",
     home: "Accueil / Home",
     errorTitle: "This page didn't load",
-    errorBody: "Something went wrong on our end. You can try refreshing or head back home.",
+    errorBody:
+      "Something went wrong on our end. You can try refreshing or head back home.",
     tryAgain: "Try again",
     goHome: "Go home",
   },
 } as const;
 
-export const sectionIds = ["home", "features", "complementary-exams", "resources", "faq", "about"] as const;
+export const sectionIds = [
+  "home",
+  "features",
+  "complementary-exams",
+  "resources",
+  "faq",
+  "about",
+] as const;

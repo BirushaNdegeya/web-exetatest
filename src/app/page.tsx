@@ -13,7 +13,9 @@ export async function generateMetadata({ searchParams }: PageProps<"/">) {
   return homeMetadata(getLanguage(firstSearchParam(params.lang)));
 }
 
-async function HomeContent({ searchParams }: Pick<PageProps<"/">, "searchParams">) {
+async function HomeContent({
+  searchParams,
+}: Pick<PageProps<"/">, "searchParams">) {
   const params = await searchParams;
   const lang = getLanguage(firstSearchParam(params.lang));
   const category = resolveCategory(firstSearchParam(params.category));

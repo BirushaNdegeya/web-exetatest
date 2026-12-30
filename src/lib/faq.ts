@@ -1,9 +1,7 @@
 import type { Language } from "@/lib/exetatest";
 
 export type FaqCategoryId =
-  | "deroulement_calendrier"
-  | "resultats_diplomes"
-  | "revisions_items";
+  "deroulement_calendrier" | "resultats_diplomes" | "revisions_items";
 
 export type FaqCategory = {
   id: FaqCategoryId;
@@ -46,9 +44,15 @@ export const faqItems: readonly FaqItem[] = [
   {
     id: "faq-001",
     categoryId: "deroulement_calendrier",
-    tags: ["epreuve-preliminaire", "hors-session", "session-ordinaire", "calendrier"],
+    tags: [
+      "epreuve-preliminaire",
+      "hors-session",
+      "session-ordinaire",
+      "calendrier",
+    ],
     fr: {
-      question: "Quelles sont les différentes étapes de l'Examen d'État (EXETAT) ?",
+      question:
+        "Quelles sont les différentes étapes de l'Examen d'État (EXETAT) ?",
       answer:
         "L'évaluation comporte l'épreuve préliminaire, puis la hors-session (dissertation, épreuves traditionnelles, oraux de français et d'anglais, pratique professionnelle) en mai, suivie de la session ordinaire de 4 jours d'épreuves écrites sous forme d'items à choix multiples en juin.",
     },
@@ -124,11 +128,13 @@ export const faqItems: readonly FaqItem[] = [
     tags: ["pourcentage", "reussite", "seuil"],
     fr: {
       question: "Quel est le pourcentage minimum pour réussir ?",
-      answer: "Le seuil de réussite est fixé à 50 %. En dessous de cette moyenne, le candidat est ajourné.",
+      answer:
+        "Le seuil de réussite est fixé à 50 %. En dessous de cette moyenne, le candidat est ajourné.",
     },
     en: {
       question: "What is the minimum percentage to pass?",
-      answer: "The pass mark is 50%. Below this average, the candidate does not pass.",
+      answer:
+        "The pass mark is 50%. Below this average, the candidate does not pass.",
     },
   },
   {
@@ -166,7 +172,8 @@ export const faqItems: readonly FaqItem[] = [
     categoryId: "revisions_items",
     tags: ["culture-generale", "civisme", "provinces"],
     fr: {
-      question: "Quels thèmes reviennent le plus en culture générale et civisme ?",
+      question:
+        "Quels thèmes reviennent le plus en culture générale et civisme ?",
       answer:
         "Les questions portent fréquemment sur l'indépendance (30 juin 1960), les institutions de la République, les chefs-lieux des 26 provinces, l'hydrographie (fleuve Congo) et les organisations internationales (ONU, UA, SADC, EAC).",
     },
@@ -226,12 +233,14 @@ export const faqItems: readonly FaqItem[] = [
     categoryId: "revisions_items",
     tags: ["items-rdc", "journal-exetat", "items-corriges", "archives-exetat"],
     fr: {
-      question: "Où trouver des items EXETAT RDC et des journaux d'items corrigés ?",
+      question:
+        "Où trouver des items EXETAT RDC et des journaux d'items corrigés ?",
       answer:
         "Les items EXETAT RDC et les journaux des éditions précédentes se trouvent dans les cahiers d'items imprimés vendus en librairie scolaire ou partagés par les écoles, ainsi que sur des plateformes éducatives de révision en ligne et hors ligne classées par option et par année.",
     },
     en: {
-      question: "Where can I find EXETAT RDC items and corrected item journals?",
+      question:
+        "Where can I find EXETAT RDC items and corrected item journals?",
       answer:
         "EXETAT RDC items and journals from previous editions can be found in printed item booklets sold in school bookshops or shared by schools, as well as on online and offline educational revision platforms organised by option and year.",
     },
@@ -239,7 +248,12 @@ export const faqItems: readonly FaqItem[] = [
   {
     id: "faq-014",
     categoryId: "revisions_items",
-    tags: ["acceder-journal-exetat", "journal-items", "revision-exetat", "qcm-rdc"],
+    tags: [
+      "acceder-journal-exetat",
+      "journal-items",
+      "revision-exetat",
+      "qcm-rdc",
+    ],
     fr: {
       question: "Comment accéder au journal EXETAT pour réviser efficacement ?",
       answer:

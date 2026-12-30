@@ -48,7 +48,14 @@ export function SiteHeader({
           <Brand />
         </NextMuiLink>
         <HeaderNav lang={lang} variant={variant} />
-        <Box sx={{ display: "flex", alignItems: "center", gap: { xs: 0.5, sm: 1 }, ml: "auto" }}>
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: { xs: 0.5, sm: 1 },
+            ml: "auto",
+          }}
+        >
           <Suspense fallback={<Box sx={{ width: 104, height: 40 }} />}>
             <LanguageToggle lang={lang} />
           </Suspense>

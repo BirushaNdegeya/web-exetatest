@@ -5,7 +5,14 @@ import Typography from "@mui/material/Typography";
 
 export function Brand() {
   return (
-    <Box sx={{ display: "inline-flex", alignItems: "center", gap: 1, flexShrink: 0 }}>
+    <Box
+      sx={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 1,
+        flexShrink: 0,
+      }}
+    >
       <Image
         src="/images/exetatest-icon.svg"
         alt=""
@@ -30,7 +37,10 @@ export function Brand() {
         <Typography
           component="span"
           variant="labelSmall"
-          sx={{ color: "var(--md-sys-color-on-surface-variant)", whiteSpace: "nowrap" }}
+          sx={{
+            color: "var(--md-sys-color-on-surface-variant)",
+            whiteSpace: "nowrap",
+          }}
         >
           Items RDC
         </Typography>

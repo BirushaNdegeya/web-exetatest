@@ -4,11 +4,7 @@ import MuiLink from "@mui/material/Link";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { MaterialSymbol } from "@/components/material-symbol";
-import {
-  faqCategories,
-  faqDisclaimer,
-  faqItemsForCategory,
-} from "@/lib/faq";
+import { faqCategories, faqDisclaimer, faqItemsForCategory } from "@/lib/faq";
 import { copy, type Language } from "@/lib/exetatest";
 
 function FaqAnswer({ text }: { text: string }) {
@@ -44,7 +40,10 @@ export function FaqSection({ lang }: { lang: Language }) {
 
   return (
     <Box component="section" id="faq" sx={{ py: { xs: 6, md: 8 } }}>
-      <Typography variant="labelLarge" sx={{ color: "var(--md-sys-color-primary)" }}>
+      <Typography
+        variant="labelLarge"
+        sx={{ color: "var(--md-sys-color-primary)" }}
+      >
         {t.faqLabel}
       </Typography>
       <Typography component="h2" variant="headlineLarge" sx={{ mt: 1 }}>
@@ -52,14 +51,22 @@ export function FaqSection({ lang }: { lang: Language }) {
       </Typography>
       <Typography
         variant="bodyLarge"
-        sx={{ color: "var(--md-sys-color-on-surface-variant)", mt: 1.5, maxWidth: 640 }}
+        sx={{
+          color: "var(--md-sys-color-on-surface-variant)",
+          mt: 1.5,
+          maxWidth: 640,
+        }}
       >
         {t.faqIntro}
       </Typography>
 
       <Stack spacing={5} sx={{ mt: 4 }}>
         {faqCategories.map((category) => (
-          <Box key={category.id} component="section" aria-labelledby={`faq-category-${category.id}`}>
+          <Box
+            key={category.id}
+            component="section"
+            aria-labelledby={`faq-category-${category.id}`}
+          >
             <Typography
               id={`faq-category-${category.id}`}
               component="h3"
@@ -98,7 +105,9 @@ export function FaqSection({ lang }: { lang: Language }) {
                     }}
                   >
                     <Box component="summary">
-                      <Typography variant="titleMedium">{item[lang].question}</Typography>
+                      <Typography variant="titleMedium">
+                        {item[lang].question}
+                      </Typography>
                       <Box
                         className="faq-expand"
                         sx={{
@@ -113,7 +122,11 @@ export function FaqSection({ lang }: { lang: Language }) {
                     <FaqAnswer text={item[lang].answer} />
                   </Box>
                   {index < items.length - 1 ? (
-                    <Divider sx={{ borderColor: "var(--md-sys-color-outline-variant)" }} />
+                    <Divider
+                      sx={{
+                        borderColor: "var(--md-sys-color-outline-variant)",
+                      }}
+                    />
                   ) : null}
                 </Box>
               ))}
