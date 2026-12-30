@@ -129,6 +129,10 @@ export function LandingPage({
     installUrl: playUrl,
     inLanguage: ["fr", "en"],
     description: seo.description,
+    screenshot: [
+      `${SITE_URL}/images/app-home.webp`,
+      `${SITE_URL}/images/app-items.webp`,
+    ],
   };
 
   const websiteJsonLd: WithContext<WebSite> = {
